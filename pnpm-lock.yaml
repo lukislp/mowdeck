@@ -63,8 +63,8 @@ importers:
   apps/mobile:
     dependencies:
       '@capacitor/android':
-        specifier: 8.6.3
-        version: 8.6.3(@capacitor/core@8.6.3)
+        specifier: 9.0.0
+        version: 9.0.0(@capacitor/core@8.6.3)
       '@capacitor/app':
         specifier: 8.1.2
         version: 8.1.2(@capacitor/core@8.6.3)
@@ -408,10 +408,10 @@ packages:
   '@cacheable/utils@2.5.0':
     resolution: {integrity: sha512-buipgOVDkkPXNR5+xBpDw7Zk2n1EvU7qBJCNUcL7rhQ//kfpOXPAvQ511Os0vpLYJ1pZnvudNytkQt2hst3wqA==}
 
-  '@capacitor/android@8.6.3':
-    resolution: {integrity: sha512-hTRLGYBUr7UoFSvn+1dnTwgPV7q0FgcTAVA6Y2i0wYzEkq3vR3oSaIs6ERO8WiqeIAupbbL74iG3OwM7BA1bcQ==}
+  '@capacitor/android@9.0.0':
+    resolution: {integrity: sha512-Utw6UPfVUytTRgcaN7ijBci8YJGLqQnzpvfYIvmSwjm/3h4i9AHoUNlae+rlCoDbgXfVTYpoCkH9Z+hthLZDmQ==}
     peerDependencies:
-      '@capacitor/core': ^8.6.0
+      '@capacitor/core': ^9.0.0
 
   '@capacitor/app@8.1.2':
     resolution: {integrity: sha512-uKBlsrXH0IdvUn69e/KKYbZ32A06pcrUdG8LWuZ/6y33YMXZXLEEdNSwl+jKS/SrsTWqnePs8EqSWaiQM3mUGA==}
@@ -4090,7 +4090,7 @@ snapshots:
       hashery: 1.5.1
       keyv: 5.6.0
 
-  '@capacitor/android@8.6.3(@capacitor/core@8.6.3)':
+  '@capacitor/android@9.0.0(@capacitor/core@8.6.3)':
     dependencies:
       '@capacitor/core': 8.6.3
 
