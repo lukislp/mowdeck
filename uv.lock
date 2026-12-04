@@ -1887,7 +1887,7 @@ requires-dist = [
     { name = "mowdeck-contracts", editable = "libs/mowdeck-contracts" },
     { name = "mowdeck-control", editable = "libs/mowdeck-control" },
     { name = "packaging", specifier = ">=24.0" },
-    { name = "pymammotion", specifier = "==0.10.20" },
+    { name = "pymammotion", specifier = "==0.12.0" },
 ]
 provides-extras = ["esphome"]
 
@@ -2802,7 +2802,7 @@ wheels = [
 
 [[package]]
 name = "pymammotion"
-version = "0.10.20"
+version = "0.12.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "aiohttp" },
@@ -2827,9 +2827,9 @@ dependencies = [
     { name = "webrtc-models" },
     { name = "websockets" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/27/63/955356d21ae947053c57b6d993032f0d801baf7dd754133711f0afedf9a4/pymammotion-0.10.20.tar.gz", hash = "sha256:d7289bd4c69b028a4acadde404e9d5973a4d49cc5c4d6edf2e615839ddc4bdf9", size = 760207, upload-time = "2026-11-21T01:48:15.765Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/61/8b/e70f33b8fb559979c6f56432869fedc65c413f85303df084f0dee65671b3/pymammotion-0.12.0.tar.gz", hash = "sha256:b3b6f315ecb6c3119baab938dd90d31b566f6a4790d24cf168e94038aa32bad9", size = 767223, upload-time = "2026-11-26T07:44:28.584Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/d3/8e/416f8f4d7dd7c1d86a5011a7df15ea8e056f02ebaa4888242d226fd748e1/pymammotion-0.10.20-py3-none-any.whl", hash = "sha256:62a56cd3855089ddae273f7e6f5a0ddd9674a521a14cfafed2c4d384e9a4fc19", size = 845536, upload-time = "2026-11-21T01:48:13.816Z" },
+    { url = "https://files.pythonhosted.org/packages/fe/f0/c8514b8424950acd590c31772738213fd4b8c989c62e503b954e74c16ba9/pymammotion-0.12.0-py3-none-any.whl", hash = "sha256:1ebcd9abe127673c86e88217f7ca0e8d6d24a6efc5279bc236ff7958bf0cadf5", size = 852851, upload-time = "2026-11-26T07:44:26.664Z" },
 ]
 
 [[package]]
