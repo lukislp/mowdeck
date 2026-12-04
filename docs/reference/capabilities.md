@@ -127,7 +127,7 @@ LUBA and Yuka mowers through the Mammotion cloud (MQTT): state, maps, native job
 | LUBA 1 | `Luba` | no |
 | LUBA 2 AWD | `Luba-VS` | no |
 | LUBA 2 AWD X | `Luba-VP` | yes |
-| LUBA mini and LUBA 3 | `Luba-MN`, `Luba-LD`, `Luba-VA`, `Luba-MD`, `Luba-LA`, `Luba-MB`, `Luba-HM`, `Luba-MH`, `Luba-ME`, `Luba-SP`, `Luba-TR`, `Luba-LS`, `Luba-MS` | no |
+| LUBA mini and LUBA 3 | `Luba-MN`, `Luba-LD`, `Luba-VA`, `Luba-MD`, `Luba-LA`, `Luba-MB`, `Luba-HM`, `Luba-MH`, `Luba-ME`, `Luba-SP`, `Luba-TR`, `Taru-MR`, `Luba-LS`, `Luba-MS` | no |
 | Yuka | `Yuka-` | no |
 | Yuka mini | `Yuka-MN`, `Yuka-YM`, `Yuka-VP`, `Yuka-MV`, `Yuka-ML`, `Ezy-VT`, `Yuka-CV`, `Ezy-LD`, `Yuka-HS` | no |
 
