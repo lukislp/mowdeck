@@ -2262,7 +2262,7 @@ wheels = [
 
 [[package]]
 name = "openfga-sdk"
-version = "0.10.6"
+version = "0.11.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "aiohttp" },
@@ -2270,9 +2270,9 @@ dependencies = [
     { name = "python-dateutil" },
     { name = "urllib3" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/af/46/7a25fcbfd1d23d61c53354fe29347545091004e9be72fc74aeca0937a6b9/openfga_sdk-0.10.6.tar.gz", hash = "sha256:367990dfddc6648abd2b676508563786892186feeffd8ea19f4c826bfbe2f053", size = 350692, upload-time = "2026-11-12T14:00:09.978Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/71/57/ed485464a202c8e2c4a82cb30b6e43536de49ad717517a511f5e26aefead/openfga_sdk-0.11.0.tar.gz", hash = "sha256:5ea06ad72bec3ff1d48ab2b73c3ca5d7d452026dd4df6d9260d3019e09c5a6e5", size = 408332, upload-time = "2026-12-02T14:59:51.917Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/1e/e3/9eeb5286b20d914f2fecdee87ad2012dff05e9a01701992b1b9792d05470/openfga_sdk-0.10.6-py3-none-any.whl", hash = "sha256:6331cd351c9b4d11f3bf920fd5ec5544577de342ae40a54a8b42227ec182125f", size = 267826, upload-time = "2026-11-12T14:00:08.298Z" },
+    { url = "https://files.pythonhosted.org/packages/fb/87/297caffac855f9e45a7d483e42fde0639ed86c1bc84bb89e3d6a1d335595/openfga_sdk-0.11.0-py3-none-any.whl", hash = "sha256:719b722720f8516dc23eabd34f30dbebe777137ff396d9b84ef668e28b3f2c92", size = 284775, upload-time = "2026-12-02T14:59:50.234Z" },
 ]
 
 [[package]]
