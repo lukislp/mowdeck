@@ -303,7 +303,7 @@ What the model thinks (without the steps, which are listed separately).
 
 | Field | Type | Required | Notes |
 | --- | --- | --- | --- |
-| `images` | array of string or null | no |  |
+| `images` | array of string (binary) or null | no |  |
 | `task` | [VisionTask](#visiontask) | no | default `"recover"` |
 
 ### ConsentOut
