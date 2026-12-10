@@ -40,6 +40,7 @@ JOBS = (
     "compose",
     "gradle_wrapper",
     "ios",
+    "android",
     "helm",
     "docker",
     "camera_relay_media",
@@ -54,7 +55,7 @@ ALL = frozenset(JOBS)
 NONE: frozenset[str] = frozenset()
 STACK = frozenset({"docker", "camera_relay_media", "e2e", "e2e_web", "e2e_demo"})
 """The image builds and every job that starts the Compose stack from them."""
-SHARED = ALL - {"web", "gradle_wrapper", "ios"}
+SHARED = ALL - {"web", "gradle_wrapper", "ios", "android"}
 """Inputs every Python, image and stack job reads (lock file, Compose, base images)."""
 IOS = (
     "apps/mobile/ios/*",
@@ -65,6 +66,16 @@ IOS = (
 """What the macOS job ``ios`` compiles and tests: the Swift sources and the Xcode project, the
 scripts it builds with, and the shell's Capacitor plugins (``cap sync`` writes the Swift package
 list). Nothing else needs a macOS runner."""
+ANDROID = (
+    "apps/mobile/android/*",
+    "apps/mobile/scripts/*",
+    "apps/mobile/capacitor.config.ts",
+    "apps/mobile/package.json",
+)
+"""What the job ``android`` builds: the Java sources and the Gradle project, the scripts it builds
+with, and the shell's Capacitor plugins (``cap sync`` writes the Gradle plugin list)."""
+SHELL_SHARED = tuple(pattern for pattern in IOS if pattern in ANDROID)
+"""The inputs of both app shell builds: the scripts, the Capacitor config and the plugin list."""
 
 WORKFLOW = ".github/workflows/ci.yml"
 
@@ -79,6 +90,7 @@ WORKFLOW_JOBS: dict[str, str | None] = {
     "compose": "compose",
     "gradle-wrapper": "gradle_wrapper",
     "ios": "ios",
+    "android": "android",
     "helm": "helm",
     "docker": "docker",
     "camera-relay-media": "camera_relay_media",
@@ -168,9 +180,11 @@ RULES: tuple[tuple[tuple[str, ...], frozenset[str]], ...] = (
     (("apps/web/*",), frozenset({"web"}) | STACK),
     (
         ("apps/mobile/android/gradle/*", "apps/mobile/android/gradlew*"),
-        frozenset({"web", "gradle_wrapper"}),
+        frozenset({"web", "gradle_wrapper", "android"}),
     ),
+    (SHELL_SHARED, frozenset({"web", "ios", "android"})),
     (IOS, frozenset({"web", "ios"})),
+    (ANDROID, frozenset({"web", "android"})),
     (("apps/*",), frozenset({"web"})),
     (("tests/e2e/*",), frozenset({"python", "e2e"})),
     # stack.env and demo.env also configure the Compose checks.
@@ -194,6 +208,9 @@ RULES: tuple[tuple[tuple[str, ...], frozenset[str]], ...] = (
         ),
         frozenset({"web"}) | STACK,
     ),
+    # pnpm patches of third-party packages: installed like the lock file, and the app shells
+    # build the patched plugins.
+    (("patches/*",), frozenset({"web", "ios", "android"}) | STACK),
     # REUSE.toml is checked by `reuse lint` in ci-config, which runs on every pull request.
     ((".gitignore", ".editorconfig", "REUSE.toml"), NONE),
 )

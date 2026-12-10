@@ -1,6 +1,6 @@
 # mobile
 
-The MowDeck apps for iPhone and Android: Capacitor 8 shells that load the web app (`apps/web`) from the owner's MowDeck server ([ADR 0036](../../docs/adr/0036-native-app-shells-with-capacitor.md)). Install and operations guide: [docs/ops/mobile-apps.md](../../docs/ops/mobile-apps.md).
+The MowDeck apps for iPhone and Android: Capacitor 9 shells that load the web app (`apps/web`) from the owner's MowDeck server ([ADR 0036](../../docs/adr/0036-native-app-shells-with-capacitor.md)). Install and operations guide: [docs/ops/mobile-apps.md](../../docs/ops/mobile-apps.md).
 
 | Path | Content |
 | --- | --- |

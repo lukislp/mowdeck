@@ -4,6 +4,10 @@
 .DS_Store
 /.build
 /Packages
+/Package.resolved
+# The link to node_modules/@capacitor/ios that `cap sync ios` creates (Capacitor 9 builds from
+# source); every build script runs the sync first, and Windows checkouts cannot hold the link.
+/symlinks
 /*.xcodeproj
 xcuserdata/
 DerivedData/

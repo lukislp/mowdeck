@@ -55,6 +55,7 @@ jobs:
       compose: ${{ steps.scope.outputs.compose }}
       gradle_wrapper: ${{ steps.scope.outputs.gradle_wrapper }}
       ios: ${{ steps.scope.outputs.ios }}
+      android: ${{ steps.scope.outputs.android }}
       helm: ${{ steps.scope.outputs.helm }}
       docker: ${{ steps.scope.outputs.docker }}
       camera_relay_media: ${{ steps.scope.outputs.camera_relay_media }}
@@ -327,9 +328,10 @@ jobs:
   # The web frontend (pnpm workspace): lint (ESLint, Prettier, Stylelint, i18n), svelte-check,
   # unit tests with coverage, generated types up to date, production build with CSP hashes.
   # apps/mobile is part of the workspace, so its lint, `tsc` check and tests run here too; the
-  # native builds do not (Android: release.yml on v* tags; iOS: the `ios` job compiles it
-  # unsigned on pull requests that touch it, apple-testflight.yml signs and uploads on demand;
-  # its App Store readiness checks run in the python job).
+  # native builds do not (Android: the `android` job builds it on pull requests that touch it,
+  # release.yml signs it on v* tags; iOS: the `ios` job compiles it unsigned on pull requests
+  # that touch it, apple-testflight.yml signs and uploads on demand; its App Store readiness
+  # checks run in the python job).
   web:
     needs: [changes]
     if: ${{ !cancelled() && needs.changes.outputs.web != 'false' }}
@@ -484,6 +486,36 @@ jobs:
           sync_platform ios
           xcodebuild -project "$XCODE_PROJECT" -scheme App -configuration Debug             -destination "generic/platform=iOS"             -derivedDataPath "$BUILD_DIR/derived-ci"             CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO             build -quiet
           test -d "$BUILD_DIR/derived-ci/Build/Products/Debug-iphoneos/App.app/Watch/MowDeckWatch.app"
+
+  # The Android app shell, on pull requests that touch the Java code, the Gradle project, the app
+  # scripts or the shell's Capacitor plugins (ci_scope.py ANDROID): the same build-android.sh as
+  # the android job of release.yml (bundled pages, `cap sync android`, `gradlew assembleRelease`),
+  # without the release keystore, so the APK is debug-signed and not uploaded. No secret.
+  android:
+    needs: [changes]
+    if: ${{ !cancelled() && github.event_name != 'push' && needs.changes.outputs.android != 'false' }}
+    runs-on: ubuntu-26.04
+    timeout-minutes: 30
+    steps:
+      - name: Harden the runner
+        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
+        with:
+          egress-policy: audit
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .node-version
+          cache: pnpm
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: "21"
+      # The runner image ships the Android SDK (ANDROID_HOME); Gradle fetches a missing platform.
+      - name: Build the APK (debug-signed)
+        run: bash apps/mobile/scripts/build-android.sh
 
   # The Helm chart without a cluster (about a minute): lint, template with the default values and
   # both overlays, kubeconform -strict, the required-secret checks and the Compose drift test

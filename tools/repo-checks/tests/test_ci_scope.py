@@ -100,9 +100,19 @@ def test_ci_configuration_needs_no_scoped_job(ci_scope: ModuleType, path: str) -
         ("apps/mobile/src/main.ts", {"web"}),
         ("apps/mobile/ios/MowDeckWatch/MowerView.swift", {"web", "ios"}),
         ("apps/mobile/ios/App/App.xcodeproj/project.pbxproj", {"web", "ios"}),
-        ("apps/mobile/scripts/common.sh", {"web", "ios"}),
-        ("apps/mobile/package.json", {"web", "ios"}),
-        ("apps/mobile/android/gradle/wrapper/gradle-wrapper.jar", {"web", "gradle_wrapper"}),
+        ("apps/mobile/scripts/common.sh", {"web", "ios", "android"}),
+        ("apps/mobile/package.json", {"web", "ios", "android"}),
+        ("apps/mobile/capacitor.config.ts", {"web", "ios", "android"}),
+        ("apps/mobile/android/variables.gradle", {"web", "android"}),
+        (
+            "apps/mobile/android/app/src/main/java/app/mowdeck/mobile/MainActivity.java",
+            {"web", "android"},
+        ),
+        (
+            "apps/mobile/android/gradle/wrapper/gradle-wrapper.jar",
+            {"web", "gradle_wrapper", "android"},
+        ),
+        ("patches/@capawesome__capacitor-badge@8.0.4.patch", {"web", "ios", "android"} | STACK),
         ("tests/e2e/test_phase1.py", {"python", "e2e"}),
         ("tests/e2e-web/demo.env", {"web", "compose", "e2e_web", "e2e_demo"}),
         ("apps/web/src/routes/+page.svelte", {"web"} | STACK),
@@ -147,7 +157,8 @@ def test_python_sources_and_dockerfiles_run_python_and_the_stack(
     ],
 )
 def test_shared_inputs_run_every_dependent_job(ci_scope: ModuleType, path: str) -> None:
-    assert ci_scope.jobs_for_path(path) == ci_scope.ALL - {"web", "gradle_wrapper", "ios"}
+    frontend_and_apps = {"web", "gradle_wrapper", "ios", "android"}
+    assert ci_scope.jobs_for_path(path) == ci_scope.ALL - frontend_and_apps
 
 
 @pytest.mark.parametrize(

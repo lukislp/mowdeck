@@ -20,6 +20,7 @@ from __future__ import annotations
 
 import fnmatch
 import importlib.util
+import json
 import sys
 import tomllib
 from pathlib import Path
@@ -121,6 +122,34 @@ def test_vendor_libs_are_updated_one_pr_each(repo_root: Path, guard: ModuleType)
             assert not grouped or any(fnmatch.fnmatch(lib, p) for p in excluded), lib
     # Every vendor PR can stay open until its test and routine updates still get through.
     assert entry["open-pull-requests-limit"] >= len(guard.VENDOR_LIBS) + 2
+
+
+def test_capacitor_packages_are_updated_together(repo_root: Path) -> None:
+    config = yaml.safe_load((repo_root / ".github" / "dependabot.yml").read_text("utf-8"))
+    entries = [u for u in config["updates"] if u["package-ecosystem"] == "npm"]
+    assert len(entries) == 1
+    groups: dict[str, dict[str, Any]] = entries[0]["groups"]
+    manifest = json.loads((repo_root / "apps" / "mobile" / "package.json").read_text("utf-8"))
+    shell = sorted(
+        name
+        for name in {**manifest["dependencies"], **manifest["devDependencies"]}
+        if "capacitor" in name
+    )
+    assert {"@capacitor/core", "@capacitor/cli", "@capacitor/ios", "@capacitor/android"} <= set(
+        shell
+    )
+    for name in shell:
+        # Dependabot puts an update into the first group that matches it; the dev group matches
+        # every devDependency (@capacitor/cli) by type, without patterns.
+        matching = [
+            key
+            for key, group in groups.items()
+            if any(fnmatch.fnmatch(name, p) for p in group.get("patterns", []))
+            or "patterns" not in group
+        ]
+        assert matching[:1] == ["capacitor"], f"{name}: groups in order {matching}"
+    # Majors too: a lone major bump of one Capacitor package fails the ios check.
+    assert "update-types" not in groups["capacitor"]
 
 
 def test_every_adapter_vendor_module_is_a_vendor_lib(repo_root: Path, guard: ModuleType) -> None:

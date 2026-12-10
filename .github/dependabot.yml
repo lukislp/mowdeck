@@ -143,6 +143,15 @@ updates:
     # Only minor and patch updates are grouped; every major arrives as its own PR so that one
     # breaking upgrade (SvelteKit, jsdom, ...) cannot hold back the routine bumps.
     groups:
+      # Except Capacitor: core, cli, ios, android and the plugins of the app shells (apps/mobile)
+      # only work at the same version (`cap sync` pins the native projects to @capacitor/ios and
+      # @capacitor/android, and a plugin built for another major does not compile), so every
+      # update of them, majors included, is one PR. First in the list so that @capacitor/cli does
+      # not land in the dev group.
+      capacitor:
+        patterns:
+          - "@capacitor/*"
+          - "@capawesome/capacitor-*"
       dev:
         dependency-type: development
         update-types: ["minor", "patch"]

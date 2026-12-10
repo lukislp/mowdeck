@@ -3,6 +3,15 @@
 
 apply plugin: 'com.android.application'
 
+// The version variables of variables.gradle this file uses (Capacitor 9 template).
+def androidxAppCompatVersion = rootProject.ext.androidxAppCompatVersion
+def androidxCoordinatorLayoutVersion = rootProject.ext.androidxCoordinatorLayoutVersion
+def coreSplashScreenVersion = rootProject.ext.coreSplashScreenVersion
+def androidxBrowserVersion = rootProject.ext.androidxBrowserVersion
+def junitVersion = rootProject.ext.junitVersion
+def androidxJunitVersion = rootProject.ext.androidxJunitVersion
+def androidxEspressoCoreVersion = rootProject.ext.androidxEspressoCoreVersion
+
 // Release version and signing come from the environment (apps/mobile/scripts/build-android.sh,
 // the android job of .github/workflows/release.yml):
 //   MOWDECK_VERSION                 semantic version, e.g. 1.2.3 or 1.2.3-rc.1 (default 0.0.0-dev)
@@ -45,17 +54,11 @@ android {
     buildTypes {
         release {
             minifyEnabled false
-            proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
             // Without a keystore the release APK is signed with the debug key (local testing
             // only: an APK signed with another key cannot update it).
             signingConfig releaseKeystore ? signingConfigs.release : signingConfigs.debug
         }
-    }
-}
-
-repositories {
-    flatDir{
-        dirs '../capacitor-cordova-android-plugins/src/main/libs', 'libs'
     }
 }
 
@@ -70,7 +73,6 @@ dependencies {
     testImplementation "junit:junit:$junitVersion"
     androidTestImplementation "androidx.test.ext:junit:$androidxJunitVersion"
     androidTestImplementation "androidx.test.espresso:espresso-core:$androidxEspressoCoreVersion"
-    implementation project(':capacitor-cordova-android-plugins')
 }
 
 apply from: 'capacitor.build.gradle'
