@@ -41,7 +41,7 @@ index b8fbb47f37b309c4dcad7e5c8eae03841de6691a..407722ff350d2cf140aa5be57c7520ed
              path: "ios/Plugin")
      ]
 diff --git a/android/build.gradle b/android/build.gradle
-index 7da494fec6a46c2502b6e8168714d02c88be8a00..b980f4a939221798f3aaf92eee93cf5e5834cba9 100644
+index 7da494fec6a46c2502b6e8168714d02c88be8a00..55fb80ed60c76f10bef69d80c26dc2514bf3152a 100644
 --- a/android/build.gradle
 +++ b/android/build.gradle
 @@ -1,9 +1,9 @@
@@ -68,7 +68,7 @@ index 7da494fec6a46c2502b6e8168714d02c88be8a00..b980f4a939221798f3aaf92eee93cf5e
      }
  }
  
-@@ -20,13 +20,13 @@ apply plugin: 'com.android.library'
+@@ -20,10 +20,9 @@ apply plugin: 'com.android.library'
  
  android {
      namespace = "io.capawesome.capacitorjs.plugins.badge"
@@ -81,7 +81,3 @@ index 7da494fec6a46c2502b6e8168714d02c88be8a00..b980f4a939221798f3aaf92eee93cf5e
          versionCode 1
          versionName "1.0"
          testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
-+        consumerProguardFiles "proguard-rules.pro"
-     }
-     buildTypes {
-         release {
