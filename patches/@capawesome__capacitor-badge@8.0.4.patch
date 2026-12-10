@@ -1,0 +1,83 @@
+diff --git a/CapawesomeCapacitorBadge.podspec b/CapawesomeCapacitorBadge.podspec
+index 3377b32f2e3b63d60668bc3cbb90bd7c0a90c6e2..187056fa7f78349b8c8292feb75e72ab2b27ea08 100644
+--- a/CapawesomeCapacitorBadge.podspec
++++ b/CapawesomeCapacitorBadge.podspec
+@@ -11,7 +11,7 @@ Pod::Spec.new do |s|
+   s.author = package['author']
+   s.source = { :git => package['repository']['url'], :tag => s.version.to_s }
+   s.source_files = 'ios/Plugin/**/*.{swift,h,m,c,cc,mm,cpp}'
+-  s.ios.deployment_target = '15.0'
++  s.ios.deployment_target = '16.0'
+   s.dependency 'Capacitor'
+   s.swift_version = '5.1'
+ end
+diff --git a/Package.swift b/Package.swift
+index b8fbb47f37b309c4dcad7e5c8eae03841de6691a..407722ff350d2cf140aa5be57c7520ed6f6760b5 100644
+--- a/Package.swift
++++ b/Package.swift
+@@ -3,21 +3,20 @@ import PackageDescription
+ 
+ let package = Package(
+     name: "CapawesomeCapacitorBadge",
+-    platforms: [.iOS(.v15)],
++    platforms: [.iOS(.v16)],
+     products: [
+         .library(
+             name: "CapawesomeCapacitorBadge",
+             targets: ["BadgePlugin"])
+     ],
+     dependencies: [
+-        .package(url: "https://github.com/ionic-team/capacitor-swift-pm.git", from: "8.0.0")
++        .package(url: "https://github.com/ionic-team/capacitor.git", from: "9.0.0")
+     ],
+     targets: [
+         .target(
+             name: "BadgePlugin",
+             dependencies: [
+-                .product(name: "Capacitor", package: "capacitor-swift-pm"),
+-                .product(name: "Cordova", package: "capacitor-swift-pm")
++                .product(name: "Capacitor", package: "capacitor")
+             ],
+             path: "ios/Plugin")
+     ]
+diff --git a/android/build.gradle b/android/build.gradle
+index 7da494fec6a46c2502b6e8168714d02c88be8a00..55fb80ed60c76f10bef69d80c26dc2514bf3152a 100644
+--- a/android/build.gradle
++++ b/android/build.gradle
+@@ -1,9 +1,9 @@
+ ext {
+-    junitVersion = project.hasProperty('junitVersion') ? rootProject.ext.junitVersion : '4.13.2'
+-    androidxAppCompatVersion = project.hasProperty('androidxAppCompatVersion') ? rootProject.ext.androidxAppCompatVersion : '1.7.1'
+-    androidxJunitVersion = project.hasProperty('androidxJunitVersion') ? rootProject.ext.androidxJunitVersion : '1.3.0'
+-    androidxEspressoCoreVersion = project.hasProperty('androidxEspressoCoreVersion') ? rootProject.ext.androidxEspressoCoreVersion : '3.7.0'
+-    shortcutBadgerVersion = project.hasProperty('shortcutBadgerVersion') ? rootProject.ext.shortcutBadgerVersion : '1.1.22'
++    junitVersion = rootProject.hasProperty('junitVersion') ? rootProject.ext.junitVersion : '4.13.2'
++    androidxAppCompatVersion = rootProject.hasProperty('androidxAppCompatVersion') ? rootProject.ext.androidxAppCompatVersion : '1.8.0'
++    androidxJunitVersion = rootProject.hasProperty('androidxJunitVersion') ? rootProject.ext.androidxJunitVersion : '1.3.0'
++    androidxEspressoCoreVersion = rootProject.hasProperty('androidxEspressoCoreVersion') ? rootProject.ext.androidxEspressoCoreVersion : '3.7.0'
++    shortcutBadgerVersion = rootProject.hasProperty('shortcutBadgerVersion') ? rootProject.ext.shortcutBadgerVersion : '1.1.22'
+ }
+ 
+ buildscript {
+@@ -12,7 +12,7 @@ buildscript {
+         mavenCentral()
+     }
+     dependencies {
+-        classpath 'com.android.tools.build:gradle:8.13.0'
++        classpath 'com.android.tools.build:gradle:9.4.1'
+     }
+ }
+ 
+@@ -20,10 +20,9 @@ apply plugin: 'com.android.library'
+ 
+ android {
+     namespace = "io.capawesome.capacitorjs.plugins.badge"
+-    compileSdk = project.hasProperty('compileSdkVersion') ? rootProject.ext.compileSdkVersion : 36
++    compileSdk = rootProject.hasProperty('compileSdkVersion') ? rootProject.ext.compileSdkVersion : 37
+     defaultConfig {
+-        minSdkVersion project.hasProperty('minSdkVersion') ? rootProject.ext.minSdkVersion : 24
+-        targetSdkVersion project.hasProperty('targetSdkVersion') ? rootProject.ext.targetSdkVersion : 36
++        minSdkVersion rootProject.hasProperty('minSdkVersion') ? rootProject.ext.minSdkVersion : 26
+         versionCode 1
+         versionName "1.0"
+         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"

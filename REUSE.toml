@@ -104,3 +104,12 @@ path = [
 precedence = "override"
 SPDX-FileCopyrightText = "2015-2021 the original authors (Gradle)"
 SPDX-License-Identifier = "Apache-2.0"
+
+# pnpm patches of third-party packages (`pnpm.patchedDependencies` in package.json): a diff
+# carries no header of its own, and the changes come from the patched package's upstream
+# repository, so they keep that package's licence.
+[[annotations]]
+path = "patches/@capawesome__capacitor-badge@*.patch"
+precedence = "override"
+SPDX-FileCopyrightText = "2022-2026 Robin Genz"
+SPDX-License-Identifier = "MIT"

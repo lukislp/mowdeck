@@ -53,6 +53,8 @@ const config: CapacitorConfig = {
     SplashScreen: {
       launchAutoHide: true,
       launchShowDuration: 600,
+      // Capacitor 9 changed the Android default from 200 to 0 ms; keep the short fade on both.
+      launchFadeOutDuration: 200,
       showSpinner: false,
     },
     LocalNotifications: {
@@ -60,8 +62,9 @@ const config: CapacitorConfig = {
       iconColor: '#1f7a35',
     },
     PushNotifications: {
-      // How an APNs message is shown while the app is in the foreground (iOS).
-      presentationOptions: ['badge', 'sound', 'alert'],
+      // How an APNs message is shown while the app is in the foreground (iOS). 'banner' and 'list'
+      // together are what 'alert' did; Capacitor 9 no longer accepts 'alert'.
+      presentationOptions: ['badge', 'sound', 'banner', 'list'],
     },
     // The web app talks to its own origin with fetch; no native HTTP patching.
     CapacitorHttp: {

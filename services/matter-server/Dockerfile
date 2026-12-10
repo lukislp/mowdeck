@@ -23,6 +23,9 @@ COPY .corepack-version /tmp/corepack-version
 ENV COREPACK_ENABLE_DOWNLOAD_PROMPT=0
 RUN npm install --global --force "corepack@$(cat /tmp/corepack-version)"     && corepack enable pnpm
 COPY pnpm-workspace.yaml package.json pnpm-lock.yaml .npmrc ./
+# The pnpm patches the lock file names (pnpm.patchedDependencies); pnpm reads every one of them,
+# also for a filtered install.
+COPY patches/ patches/
 COPY apps/web/package.json apps/web/
 COPY apps/mobile/package.json apps/mobile/
 COPY libs/mowdeck-ui/package.json libs/mowdeck-ui/

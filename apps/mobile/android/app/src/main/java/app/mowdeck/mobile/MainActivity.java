@@ -4,6 +4,7 @@
 package app.mowdeck.mobile;
 
 import android.os.Bundle;
+import androidx.activity.EdgeToEdge;
 import com.getcapacitor.BridgeActivity;
 
 /**
@@ -22,5 +23,8 @@ public class MainActivity extends BridgeActivity {
             config = ShellSettings.configFor(this, server);
         }
         super.onCreate(savedInstanceState);
+        // Edge to edge on every Android version (Capacitor 9 template); the SystemBars plugin
+        // pads the web view by the system bars (insetsHandling 'native', capacitor.config.ts).
+        EdgeToEdge.enable(this);
     }
 }
