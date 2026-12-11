@@ -24,7 +24,7 @@
     "@inlang/paraglide-js": "3.5.0",
     "@scalar/api-reference": "1.87.0",
     "@sveltejs/adapter-static": "4.0.1",
-    "@sveltejs/kit": "3.5.0",
+    "@sveltejs/kit": "3.5.1",
     "@sveltejs/vite-plugin-svelte": "7.3.3",
     "@testing-library/dom": "10.4.2",
     "@testing-library/jest-dom": "8.0.0",
