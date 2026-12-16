@@ -9,6 +9,11 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import TrackMap, { type TrackMapLayer } from '../lib/map/TrackMap.svelte';
 import { fillZoom, servedBox } from '../lib/map/trackView';
 
+// Leaflet reads this switch when it loads. jsdom 31.2 added WebKitCSSMatrix, which makes Leaflet
+// detect 3D transforms and run its animated quarter-step zoom (no transitionend events here).
+// These tests describe the plain path: whole zoom levels, instant zooming, as before.
+(window as unknown as { L_DISABLE_3D: boolean }).L_DISABLE_3D = true;
+
 const LABELS = {
   region: 'Map',
   zoomIn: '+',
@@ -266,7 +271,7 @@ describe('TrackMap view', () => {
     const layers = [served('map')];
     const { map, zoom } = await mounted({ layers });
     const box = servedBox(TRACK, 2000, null)!;
-    // jsdom has no 3D transforms, so Leaflet snaps to whole zooms there (quarters in browsers).
+    // With 3D off (see the top), Leaflet snaps to whole zooms (quarters in browsers).
     const minimum = Math.max(8, fillZoom(box, WIDTH, HEIGHT, 1)!);
     expect(Number(map.getAttribute('data-min-zoom'))).toBe(minimum);
     expect(map.getAttribute('data-max-zoom')).toBe('19');
