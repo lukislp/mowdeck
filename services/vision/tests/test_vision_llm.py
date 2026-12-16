@@ -43,10 +43,14 @@ ANSWER = {
 
 
 @contextmanager
-def replay(fixture: str) -> Iterator[tuple[str, list[dict[str, Any]]]]:
-    """A local server answering every POST with the recorded response; yields its base URL and
-    the recorded requests (path, headers, JSON body)."""
+def replay(
+    fixture: str, answers: dict[str, Any] | None = None
+) -> Iterator[tuple[str, list[dict[str, Any]]]]:
+    """A local server answering every POST with the recorded response, except the paths in
+    ``answers`` (path -> JSON body, for the metadata calls a LiteLLM release may make besides
+    the completion); yields its base URL and the recorded requests (path, headers, JSON body)."""
     body = (FIXTURES / fixture).read_bytes()
+    special = {path: json.dumps(answer).encode() for path, answer in (answers or {}).items()}
     seen: list[dict[str, Any]] = []
 
     class Handler(BaseHTTPRequestHandler):
@@ -54,11 +58,12 @@ def replay(fixture: str) -> Iterator[tuple[str, list[dict[str, Any]]]]:
             length = int(self.headers.get("content-length", "0"))
             payload = json.loads(self.rfile.read(length) or b"{}")
             seen.append({"path": self.path, "headers": dict(self.headers), "json": payload})
+            reply = special.get(self.path, body)
             self.send_response(200)
             self.send_header("content-type", "application/json")
-            self.send_header("content-length", str(len(body)))
+            self.send_header("content-length", str(len(reply)))
             self.end_headers()
-            self.wfile.write(body)
+            self.wfile.write(reply)
 
         def log_message(self, *args: Any) -> None:
             return
@@ -143,7 +148,9 @@ async def test_vision_llm_openai_compatible_endpoint_request_shape() -> None:
 
 
 async def test_vision_llm_ollama_local_model_uses_prompt_mode() -> None:
-    with replay("ollama_generate_response.json") as (base, seen):
+    # LiteLLM 1.113 asks Ollama what the model can do (POST /api/show) before it generates.
+    show = {"capabilities": ["completion", "vision"], "model_info": {}}
+    with replay("ollama_generate_response.json", {"/api/show": show}) as (base, seen):
         provider = LiteLlmProvider(
             ProviderConfig(model="ollama/llava", family="ollama", hosted=False, api_base=base),
             retries=0,
@@ -151,8 +158,8 @@ async def test_vision_llm_ollama_local_model_uses_prompt_mode() -> None:
         assessment = await provider.analyse([IMAGE], CONTEXT, VisionTask.RECOVER)
     assert assessment.usage.mode == "prompt"
     assert assessment.result.confidence == pytest.approx(0.82)
-    [request] = seen
-    assert request["path"].startswith("/api/")
+    # Only the generate call carries the prompt; metadata calls (/api/show) vary by release.
+    [request] = [r for r in seen if r["path"] == "/api/generate"]
     body = request["json"]
     assert body["model"] == "llava"
     text = json.dumps(body)
