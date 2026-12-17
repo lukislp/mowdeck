@@ -3,7 +3,7 @@
 
 import { fireEvent, render, screen } from '@testing-library/svelte';
 import { createRawSnippet } from 'svelte';
-import { describe, expect, it, vi } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 const sendCommand = vi.fn(async () => true);
 
@@ -18,12 +18,19 @@ globalThis.ResizeObserver ??= class {
   unobserve(): void {}
   disconnect(): void {}
 } as unknown as typeof ResizeObserver;
-window.matchMedia ??= ((query: string) => ({
-  matches: false,
-  media: query,
-  addEventListener() {},
-  removeEventListener() {},
-})) as unknown as typeof window.matchMedia;
+// Newer jsdom ships its own matchMedia and evaluates `min-width` against its 1024 px window, so
+// a `??=` fallback would silently make every test a desktop. Always install a controllable stub.
+let desktop = false;
+Object.defineProperty(window, 'matchMedia', {
+  configurable: true,
+  writable: true,
+  value: (query: string) => ({
+    matches: desktop,
+    media: query,
+    addEventListener() {},
+    removeEventListener() {},
+  }),
+});
 
 const { default: StopBar } = await import('./StopBar.svelte');
 
@@ -32,6 +39,10 @@ const sessionStop = createRawSnippet(() => ({
 }));
 
 describe('StopBar', () => {
+  beforeEach(() => {
+    desktop = false;
+  });
+
   it('is the bottom bar by default and leaves the extra controls out', () => {
     render(StopBar, { props: { mowerId: 'm1', children: sessionStop } });
     expect(screen.getByTestId('stop-bar').dataset.variant).toBe('bar');
@@ -41,6 +52,12 @@ describe('StopBar', () => {
     expect(document.documentElement.style.getPropertyValue('--md-toast-offset')).not.toBe('16px');
     // A bar takes the bottom edge, never the side.
     expect(document.documentElement.style.getPropertyValue('--md-stop-inset-start')).toBe('');
+  });
+
+  it('leaves the toasts at their default offset on a desktop', () => {
+    desktop = true;
+    render(StopBar, { props: { mowerId: 'm1' } });
+    expect(document.documentElement.style.getPropertyValue('--md-toast-offset')).toBe('16px');
   });
 
   it('withdraws the published clearance when it leaves the page', () => {
