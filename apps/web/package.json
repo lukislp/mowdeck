@@ -24,7 +24,7 @@
     "@inlang/paraglide-js": "3.5.1",
     "@scalar/api-reference": "1.88.0",
     "@sveltejs/adapter-static": "4.0.1",
-    "@sveltejs/kit": "3.5.2",
+    "@sveltejs/kit": "3.5.3",
     "@sveltejs/vite-plugin-svelte": "7.3.3",
     "@testing-library/dom": "10.4.2",
     "@testing-library/jest-dom": "8.0.0",
@@ -36,7 +36,7 @@
     "svelte": "5.61.0",
     "svelte-check": "4.8.0",
     "typescript": "6.0.3",
-    "vite": "8.4.2",
+    "vite": "8.4.3",
     "vitest": "5.1.2"
   },
   "imports": {
