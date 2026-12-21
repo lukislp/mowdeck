@@ -5,7 +5,7 @@
  * Property-based tests (fast-check) of the heat layer helpers: the period window built from the
  * command list Fleet returns, the request path and the guards of stored preferences.
  */
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
 
 import {

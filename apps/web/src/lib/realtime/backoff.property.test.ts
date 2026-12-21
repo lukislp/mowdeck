@@ -5,7 +5,7 @@
  * Property-based test (fast-check) of the reconnect backoff: full jitter, never negative,
  * never above the cap, whatever the attempt count and the random source return.
  */
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
 
 import { BACKOFF_BASE_MS, BACKOFF_MAX_MS, backoffDelay } from './client.svelte';

@@ -6,7 +6,7 @@
  * rendered on public pages, so whatever it contains must parse without throwing and every link
  * that survives must be a web, mail or phone link or stay on this origin.
  */
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
 
 import { parseInline, parseMarkdown, safeHref } from './markdown';
