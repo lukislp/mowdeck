@@ -6,7 +6,7 @@
  * operator's deployment and parsed before anything else, so no value may break the app and
  * only well-formed values may come through.
  */
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
 
 import { DEFAULT_CONFIG, parseConfig } from './config';

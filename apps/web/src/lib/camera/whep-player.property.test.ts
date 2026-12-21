@@ -6,7 +6,7 @@
  * `Location` the player later DELETEs, so a root-relative one must stay on the page's origin and
  * get back the path prefix of a relay behind a reverse proxy.
  */
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
 
 import { resolveLocation } from './whep-player';
