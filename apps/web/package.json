@@ -22,7 +22,7 @@
   },
   "devDependencies": {
     "@inlang/paraglide-js": "3.5.1",
-    "@scalar/api-reference": "1.88.2",
+    "@scalar/api-reference": "1.89.0",
     "@sveltejs/adapter-static": "4.0.1",
     "@sveltejs/kit": "3.5.3",
     "@sveltejs/vite-plugin-svelte": "7.3.3",
