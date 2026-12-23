@@ -261,7 +261,7 @@
       </h4>
       <ul class="conds" data-testid="calib-conditions">
         {#each conditions as condition (condition.id)}
-          {@const hint = calibConditionHint(condition)}
+          {const hint = $derived(calibConditionHint(condition))}
           <li
             data-condition={condition.id}
             data-ok={condition.neutral ? 'info' : condition.ok ? 'true' : 'false'}

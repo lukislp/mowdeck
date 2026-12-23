@@ -131,7 +131,7 @@
     {#if providers.length > 1}
       <div class="rail" role="radiogroup" aria-label={m.provider_pick_label()}>
         {#each providers as option, index (option.provider)}
-          {@const selected = option.provider === provider.provider}
+          {const selected = $derived(option.provider === provider.provider)}
           <button
             type="button"
             role="radio"

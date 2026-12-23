@@ -278,7 +278,7 @@
     <h3 class="label" id="{uid}-turns">{m.spot_turns()}</h3>
     <div class="turns" role="radiogroup" aria-labelledby="{uid}-turns" data-testid="spot-turns">
       {#each flow.turnOptions as option (option.value ?? 'mower')}
-        {@const value = option.value ?? 'mower'}
+        {const value = $derived(option.value ?? 'mower')}
         <label
           class={['turn', { mower: option.value === null }]}
           data-value={value}
@@ -353,7 +353,7 @@
     </h3>
     <ul class="conds" data-testid="spot-conditions">
       {#each flow.conditions as condition (condition.id)}
-        {@const hint = conditionHint(condition)}
+        {const hint = $derived(conditionHint(condition))}
         <li
           data-condition={condition.id}
           data-ok={condition.neutral ? 'info' : condition.ok ? 'true' : 'false'}
@@ -376,7 +376,7 @@
 {/snippet}
 
 {#snippet previewDetails()}
-  {@const state = flow.preview}
+  {const state = $derived(flow.preview)}
   <p
     class="preview"
     role="status"

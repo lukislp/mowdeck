@@ -118,12 +118,12 @@
         </div>
         {#if plan.description}<p class="desc">{plan.description}</p>{/if}
         {#if priceCheck}
-          {@const entry = priceCheck.byPlan[plan.key]}
+          {const entry = $derived(priceCheck.byPlan[plan.key])}
           {#if entry}
             <div class="price" data-testid="plan-price-{plan.key}" data-state={entry.state}>
               <span class="price-label">{m.op_plan_price()}</span>
               {#if entry.state === 'priced'}
-                {@const text = priceText(entry.price)}
+                {const text = $derived(priceText(entry.price))}
                 <span class="price-amount">{text.amount}</span>
                 {#if text.monthly}<span class="price-monthly">{text.monthly}</span>{/if}
                 <code class="price-id">{entry.price.price_id}</code>

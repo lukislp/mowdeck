@@ -90,7 +90,7 @@
 
     <h3>{m.op_pay_failed()}</h3>
     {#each failureCurrencies as currency (currency)}
-      {@const counts = perMonth(problems.failures, months, currency, (f) => f.count)}
+      {const counts = $derived(perMonth(problems.failures, months, currency, (f) => f.count))}
       <DailyBars
         label={m.op_pay_failed_chart({ currency: currency.toUpperCase() })}
         values={counts}

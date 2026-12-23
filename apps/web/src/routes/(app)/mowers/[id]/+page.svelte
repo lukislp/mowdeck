@@ -1965,8 +1965,10 @@
         {#if nextSchedule !== undefined}
           <Panel label={m.detail_next_schedule()} testid="next-schedule">
             {#if nextSchedule}
-              {@const look = verdictLook(
-                nextSchedule.rain_pause.enabled ? (nextPreview?.badge ?? 'unknown') : 'disabled',
+              {const look = $derived(
+                verdictLook(
+                  nextSchedule.rain_pause.enabled ? (nextPreview?.badge ?? 'unknown') : 'disabled',
+                ),
               )}
               <a class="next" href="/schedules/{nextSchedule.id}" data-testid="next-schedule-link">
                 <span class="next-name">{nextSchedule.name}</span>
@@ -2060,7 +2062,7 @@
           <Panel label={m.detail_areas()}>
             <ul class="areas" data-tour="zones">
               {#each mowerMap.areas ?? [] as area (area.id)}
-                {@const order = sheet.picked.indexOf(area.id)}
+                {const order = $derived(sheet.picked.indexOf(area.id))}
                 <li>
                   <span class="area-row">
                     <span class="area-label">
@@ -2161,7 +2163,7 @@
           <p class="hint">{m.area_picker_hint()}</p>
           <ul class="picker">
             {#each mowerMap?.areas ?? [] as area (area.id)}
-              {@const order = sheet.picked.indexOf(area.id)}
+              {const order = $derived(sheet.picked.indexOf(area.id))}
               <li class="pick-row">
                 <div class="pick-line">
                   <button
@@ -2230,8 +2232,8 @@
         </div>
       </div>
       {#snippet footer()}
-        {@const preview = sheet.preview}
-        {@const warning = sheet.startWarning}
+        {const preview = $derived(sheet.preview)}
+        {const warning = $derived(sheet.startWarning)}
         <div class="start-row" data-testid="start-preview" data-state={preview.kind}>
           {#if sheet.jobMinutes !== null}
             <p class="start-duration mono" data-testid="start-duration">

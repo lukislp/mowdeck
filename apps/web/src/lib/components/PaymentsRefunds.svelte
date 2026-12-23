@@ -58,7 +58,7 @@
 <PaymentsSection folio="02" label={m.op_pay_refunds()} testid="payments-refunds">
   <div class="block">
     {#each currencies as currency (currency)}
-      {@const values = perMonth(summary.refunds, months, currency, (r) => r.amount)}
+      {const values = $derived(perMonth(summary.refunds, months, currency, (r) => r.amount))}
       <DailyBars
         label={m.op_pay_refunds_chart({ currency: currency.toUpperCase() })}
         {values}
@@ -119,7 +119,7 @@
     {:else if dashboard.openRefunds.length}
       <ul class="slips" data-testid="payments-manual-open">
         {#each dashboard.openRefunds as refund (refund.id)}
-          {@const amount = money(refund.amount, refund.currency)}
+          {const amount = $derived(money(refund.amount, refund.currency))}
           <li class="slip" data-testid="manual-refund-{refund.id}">
             <div class="slip-head">
               <span class="amount">{amount}</span>

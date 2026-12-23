@@ -121,7 +121,7 @@
     {#if !option.group}
       <div class={['cell', { wide: option.type === 'boolean' }]}>{@render input(option)}</div>
     {:else if firstOfGroup(option, list)}
-      {@const members = groupMembers(schema, option.group)}
+      {const members = $derived(groupMembers(schema, option.group))}
       <fieldset class="group wide" data-testid="group-{option.group}">
         <legend>{groupLabel(schema, option.group)}</legend>
         <SegmentedControl
@@ -150,7 +150,7 @@
     <div class="managed" data-testid="connection-managed">
       <dl>
         {#each managed as option (option.key)}
-          {@const value = state.values[option.key] ?? ''}
+          {const value = $derived(state.values[option.key] ?? '')}
           <div class="readout">
             <dt>{optionLabel(schema.kind, option)}</dt>
             <dd class={{ unset: !value }} data-testid="managed-{option.key}">

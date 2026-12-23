@@ -414,8 +414,8 @@
           {:else}
             <ol class="drafts">
               {#each selected as device (device)}
-                {@const key = idPart(device)}
-                {@const info = deviceOf(device)}
+                {const key = $derived(idPart(device))}
+                {const info = $derived(deviceOf(device))}
                 <li data-testid="linked-draft-{key}">
                   <span class="device">
                     <span class="mono">{device}</span>

@@ -254,10 +254,10 @@
 {:else}
   <ul class="sites" data-testid="sites">
     {#each sites as site (site.id)}
-      {@const mowers = mowersOf(site.id)}
-      {@const groups = groupsOf(site.id)}
-      {@const right = rights[site.id] ?? { manage: false, bulk: false }}
-      {@const address = addressLine(site.address)}
+      {const mowers = $derived(mowersOf(site.id))}
+      {const groups = $derived(groupsOf(site.id))}
+      {const right = $derived(rights[site.id] ?? { manage: false, bulk: false })}
+      {const address = $derived(addressLine(site.address))}
       <li class="site" data-testid="site-{site.id}" data-name={site.name}>
         <div class="head">
           <span class="glyph"><Icon name="site" size={20} /></span>
@@ -494,8 +494,8 @@
   testid="site-move-sheet"
 >
   {#if moveSite}
-    {@const target = moveSite}
-    {@const others = (places?.mowers ?? []).filter((x) => x.site_id !== target.id)}
+    {const target = $derived(moveSite)}
+    {const others = $derived((places?.mowers ?? []).filter((x) => x.site_id !== target.id))}
     {#if others.length}
       <p class="hint">{m.sites_move_hint()}</p>
       <ul class="moves">

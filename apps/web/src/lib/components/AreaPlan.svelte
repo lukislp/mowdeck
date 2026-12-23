@@ -95,8 +95,8 @@
     />
   {/each}
   {#each map.areas ?? [] as area (area.id)}
-    {@const order = selected.indexOf(area.id)}
-    {@const c = centroid(area.boundary)}
+    {const order = $derived(selected.indexOf(area.id))}
+    {const c = $derived(centroid(area.boundary))}
     <polygon points={pts(area.boundary)} class={['area', { selected: order >= 0 }]} />
     <text x={c.x} y={c.y} class="name">{areaName(area).toUpperCase()}</text>
     {#if order >= 0}

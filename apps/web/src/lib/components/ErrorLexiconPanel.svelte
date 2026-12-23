@@ -259,8 +259,8 @@
     {:else}
       <ol class="ledger" data-testid="lexicon-list" aria-live="polite">
         {#each entries as entry (entry.code)}
-          {@const count = marks.seen[entry.code] ?? 0}
-          {@const isCurrent = marks.current === entry.code}
+          {const count = $derived(marks.seen[entry.code] ?? 0)}
+          {const isCurrent = $derived(marks.current === entry.code)}
           <li
             class="row"
             data-tone={severityTone(entry.severity)}

@@ -65,8 +65,8 @@
   {:else}
     <ol class="list">
       {#each gaps as item, rank (item.index)}
-        {@const active = selected === item.index}
-        {@const around = active ? areaOf(item.gap) : null}
+        {const active = $derived(selected === item.index)}
+        {const around = $derived(active ? areaOf(item.gap) : null)}
         <li class={['item', { active }]}>
           <button
             type="button"

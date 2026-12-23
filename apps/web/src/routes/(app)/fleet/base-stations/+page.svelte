@@ -409,10 +409,10 @@
   {/if}
   <ul class="bases" data-testid="bs-list">
     {#each bases as base (base.id)}
-      {@const found = report(base)}
-      {@const linked = linkedMowers(base)}
-      {@const free = assignable(base)}
-      {@const info = newerInfo(found?.state.firmware_info, checked[base.id])}
+      {const found = $derived(report(base))}
+      {const linked = $derived(linkedMowers(base))}
+      {const free = $derived(assignable(base))}
+      {const info = $derived(newerInfo(found?.state.firmware_info, checked[base.id]))}
       <li class="base" data-testid="bs-{base.id}" data-name={base.name}>
         <header class="head">
           <span class="glyph" aria-hidden="true"><Icon name="signal" size={20} /></span>
@@ -610,7 +610,7 @@
             <h3>{candidate.account.email}</h3>
             <ul class="devices">
               {#each candidate.devices as device (device.device_name)}
-                {@const taken = device.registered || device.registered_elsewhere}
+                {const taken = $derived(device.registered || device.registered_elsewhere)}
                 <li class="device" data-testid="bs-device" data-device={device.device_name}>
                   <span class="device-name">
                     <span>{device.device_name}</span>

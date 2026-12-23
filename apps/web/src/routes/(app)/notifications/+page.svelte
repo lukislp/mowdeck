@@ -175,7 +175,7 @@
               <div class="photo-row"><InboxImage id={item.id} /></div>
             {/if}
             {#if isAlarm(item.kind)}
-              {@const where = alarmPosition(item.url)}
+              {const where = $derived(alarmPosition(item.url))}
               <div class="alarm" data-testid="inbox-alarm" data-acked={item.acked}>
                 {#if item.acked}
                   <span class="acked" data-testid="inbox-acked">

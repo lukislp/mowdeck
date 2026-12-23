@@ -260,7 +260,7 @@
           <fieldset class="module">
             <legend>{module}</legend>
             {#each features as feature (feature.key)}
-              {@const on = form.features.includes(feature.key)}
+              {const on = $derived(form.features.includes(feature.key))}
               <button
                 type="button"
                 class="toggle"

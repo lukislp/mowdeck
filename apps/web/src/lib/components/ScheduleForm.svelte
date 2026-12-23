@@ -566,7 +566,7 @@
       </div>
       <ul class="area-list">
         {#each areas as area (area.id)}
-          {@const order = form.areaIds.indexOf(area.id)}
+          {const order = $derived(form.areaIds.indexOf(area.id))}
           <li>
             <button
               type="button"
