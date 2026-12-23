@@ -181,7 +181,9 @@
             <span class="name">{row.name}</span>
             <span class="meta">
               {accountKindLabel(row.kind)} ·
-              <span class:warn={row.status !== 'active'}>{accountStatusLabel(row.status)}</span>
+              <span class={{ warn: row.status !== 'active' }}>
+                {accountStatusLabel(row.status)}
+              </span>
             </span>
           </span>
         </span>

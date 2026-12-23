@@ -85,7 +85,7 @@
 {/snippet}
 
 {#if run}
-  <div class="run" class:embedded data-testid="spot-run" data-state={run.state} data-tone={tone}>
+  <div class={['run', { embedded }]} data-testid="spot-run" data-state={run.state} data-tone={tone}>
     <div class="info">
       <div class="head">
         <span class="lamp" aria-hidden="true"></span>
@@ -120,8 +120,7 @@
   </div>
 {:else if launching}
   <div
-    class="run"
-    class:embedded
+    class={['run', { embedded }]}
     data-testid="spot-run-launching"
     data-state="launching"
     data-tone="returning"
@@ -136,7 +135,7 @@
     {@render stopButton()}
   </div>
 {:else if ended}
-  <div class="end" class:embedded data-testid="spot-end" data-state={ended.state}>
+  <div class={['end', { embedded }]} data-testid="spot-end" data-state={ended.state}>
     <span class="glyph" aria-hidden="true">
       <Icon name={ended.state === 'done' ? 'check' : 'alert'} size={18} />
     </span>

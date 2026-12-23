@@ -230,8 +230,7 @@
               </p>
             {/if}
             <p
-              class="note"
-              class:quiet={!note}
+              class={['note', { quiet: !note }]}
               data-tone={row.state}
               aria-live="polite"
               data-testid="setting-{spec.key}-note"

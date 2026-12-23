@@ -28,8 +28,7 @@
 </script>
 
 <section
-  class="errx"
-  class:compact
+  class={['errx', { compact }]}
   data-tone={tone}
   data-severity={explanation.severity}
   data-category={explanation.category}

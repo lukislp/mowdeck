@@ -27,8 +27,7 @@
 </script>
 
 <div
-  class="light"
-  class:pending
+  class={['light', { pending }]}
   data-testid="light-control"
   data-state={state}
   data-pending={pending ? 'true' : 'false'}

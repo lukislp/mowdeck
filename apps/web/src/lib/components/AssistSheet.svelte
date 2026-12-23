@@ -451,7 +451,7 @@
         </p>
       {/if}
       {#if imageUrls.some((url) => url)}
-        <div class="snapshots" class:pair={imageUrls.length > 1} data-testid="assist-images">
+        <div class={['snapshots', { pair: imageUrls.length > 1 }]} data-testid="assist-images">
           {#each imageUrls as url, index (index)}
             <figure class="shot">
               {#if url}

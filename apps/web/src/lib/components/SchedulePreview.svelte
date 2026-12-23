@@ -156,7 +156,7 @@
       {/if}
       <ol class="firings" data-testid="preview-firings">
         {#each view.items as item, i (item.at)}
-          <li class:skipped={item.skipped} data-skipped={item.skipped}>
+          <li class={{ skipped: item.skipped }} data-skipped={item.skipped}>
             <span class="index mono">{i + 1}</span>
             <span class="when mono">{formatFiring(item.at, timeZone, locale)}</span>
             {#if item.angle_deg != null && !item.skipped}

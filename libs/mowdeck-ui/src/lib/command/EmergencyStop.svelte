@@ -30,8 +30,7 @@
 
 <button
   type="button"
-  class="md-stop"
-  class:upright
+  class={['md-stop', { upright }]}
   data-state={state}
   data-testid="emergency-stop"
   aria-describedby={status ? 'md-stop-status' : undefined}

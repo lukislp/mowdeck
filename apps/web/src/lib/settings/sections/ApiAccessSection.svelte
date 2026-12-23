@@ -273,7 +273,11 @@
       <ul class="tokens" data-testid="pat-list" aria-label={m.pat_list_title()}>
         {#each active as token (token.id)}
           {@const left = lifeLeft(token, now)}
-          <li data-testid="pat-row" data-name={token.name} class:soon={expiresSoon(token, now)}>
+          <li
+            data-testid="pat-row"
+            data-name={token.name}
+            class={{ soon: expiresSoon(token, now) }}
+          >
             <span class="who">
               <span class="name">{token.name}</span>
               <span class="mono">{token.prefix}…</span>
@@ -345,7 +349,7 @@
         <div class="scopes">
           {#each SCOPES as key, index (key)}
             {@const needed = key === VIEW_SCOPE && locked}
-            <label class="scope" class:on={scopes.includes(key)} class:locked={needed}>
+            <label class={['scope', { on: scopes.includes(key), locked: needed }]}>
               <input
                 type="checkbox"
                 data-testid="pat-scope-{key}"
@@ -371,7 +375,7 @@
         <legend class="label">{m.pat_lifetime()}</legend>
         <div class="segments">
           {#each LIFETIMES as days (days)}
-            <label class="segment" class:on={lifetime === days}>
+            <label class={['segment', { on: lifetime === days }]}>
               <input
                 type="radio"
                 name="pat-lifetime"

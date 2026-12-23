@@ -191,7 +191,7 @@
     <header class="head">
       <h1>{data.mower_name}</h1>
       {#if data.mower_model}<span class="model">{data.mower_model}</span>{/if}
-      <span class="chip" class:live={!ended} role="status">
+      <span class={['chip', { live: !ended }]} role="status">
         {#if ended}
           {m.tracking_status_ended()}
         {:else}

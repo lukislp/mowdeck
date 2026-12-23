@@ -77,15 +77,27 @@
     </pattern>
   </defs>
   {#each range(bounds.minX, bounds.maxX) as x (x)}
-    <line x1={x} y1={bounds.minY} x2={x} y2={bounds.maxY} class:major={x % 5 === 0} class="grid" />
+    <line
+      x1={x}
+      y1={bounds.minY}
+      x2={x}
+      y2={bounds.maxY}
+      class={['grid', { major: x % 5 === 0 }]}
+    />
   {/each}
   {#each range(bounds.minY, bounds.maxY) as y (y)}
-    <line x1={bounds.minX} y1={y} x2={bounds.maxX} y2={y} class:major={y % 5 === 0} class="grid" />
+    <line
+      x1={bounds.minX}
+      y1={y}
+      x2={bounds.maxX}
+      y2={y}
+      class={['grid', { major: y % 5 === 0 }]}
+    />
   {/each}
   {#each map.areas ?? [] as area (area.id)}
     {@const order = selected.indexOf(area.id)}
     {@const c = centroid(area.boundary)}
-    <polygon points={pts(area.boundary)} class="area" class:selected={order >= 0} />
+    <polygon points={pts(area.boundary)} class={['area', { selected: order >= 0 }]} />
     <text x={c.x} y={c.y} class="name">{areaName(area).toUpperCase()}</text>
     {#if order >= 0}
       <rect x={c.x - 0.6} y={c.y + 0.4} width="1.2" height="1.2" class="badge" />

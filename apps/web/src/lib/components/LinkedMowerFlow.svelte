@@ -313,8 +313,7 @@
             <legend>{m.linked_pick_label()}</legend>
             {#each accounts as option (option.id)}
               <label
-                class="account"
-                class:chosen={option.id === accountId}
+                class={['account', { chosen: option.id === accountId }]}
                 data-testid="linked-account-option"
                 data-email={option.identity}
               >

@@ -550,8 +550,7 @@
 
   {#snippet pad(overlay: boolean)}
     <div
-      class="stick-pad"
-      class:overlay
+      class={['stick-pad', { overlay }]}
       data-reverse={reverseCapable ? 'true' : 'false'}
       data-held={pilotHeld ? 'true' : 'false'}
       data-testid="drive-pad"
@@ -588,10 +587,7 @@
   {/snippet}
 
   <div
-    class="drive"
-    class:cockpit
-    class:camera-view={cameraView}
-    class:compact-console={compactConsole}
+    class={['drive', { cockpit, 'camera-view': cameraView, 'compact-console': compactConsole }]}
     style:--bar-height="{barHeight}px"
     data-testid="drive-page"
     data-view={caps === null ? 'pending' : view}

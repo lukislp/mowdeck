@@ -73,8 +73,7 @@
 </script>
 
 <section
-  class="mow"
-  class:expanded
+  class={['mow', { expanded }]}
   aria-labelledby="start-section-title"
   data-testid="start-settings"
 >

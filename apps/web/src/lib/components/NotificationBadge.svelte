@@ -12,7 +12,7 @@
   const tone = $derived(kindTone(kind));
 </script>
 
-<span class="badge" data-tone={tone} data-kind={kind} class:dashed={tone === 'offline'}>
+<span class={['badge', { dashed: tone === 'offline' }]} data-tone={tone} data-kind={kind}>
   <svg viewBox="0 0 12 12" aria-hidden="true" focusable="false">
     {#if kind === 'mowing_finished'}
       <path d="M2 6.5l2.5 2.5L10 3.5" class="stroke" />

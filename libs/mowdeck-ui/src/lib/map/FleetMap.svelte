@@ -380,8 +380,7 @@
 </script>
 
 <div
-  class="md-map md-fleet"
-  class:is-geo={withTiles}
+  class={['md-map', 'md-fleet', { 'is-geo': withTiles }]}
   data-testid={testid}
   data-mode="geo"
   data-ready={L !== null && generation > 0}

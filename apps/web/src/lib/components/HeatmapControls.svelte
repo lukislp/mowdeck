@@ -199,8 +199,7 @@
       <button
         type="button"
         role="radio"
-        class="seg"
-        class:seg--off={option === 'off'}
+        class={['seg', { 'seg--off': option === 'off' }]}
         aria-checked={option === layer}
         tabindex={option === layer ? 0 : -1}
         data-value={option}
@@ -258,7 +257,7 @@
 
     <div class="legend" data-testid="heatmap-legend" data-kind={kind}>
       <span class="field-label legend-title">{m.heat_legend()}</span>
-      <div class="scale" class:scale--bands={kind === 'fix'}>
+      <div class={['scale', { 'scale--bands': kind === 'fix' }]}>
         <div class="swatches" aria-hidden="true">
           {#each scale.stops as stop, i (stop.key)}
             <span class="swatch" style:--md-swatch={stop.color} data-stop={i}></span>

@@ -348,7 +348,7 @@
                   <td class="num">{hoursText(row.bladeHours)}<small>{HOURS}</small></td>
                   <td class="num">{dist.text}<small>{dist.unit}</small></td>
                   <td class="num">{formatNumber(row.jobs)}</td>
-                  <td class="num" class:bad={row.faults > 0}>{formatNumber(row.faults)}</td>
+                  <td class={['num', { bad: row.faults > 0 }]}>{formatNumber(row.faults)}</td>
                   <td class="num">
                     <span class="avail">
                       <span class="meter" aria-hidden="true">

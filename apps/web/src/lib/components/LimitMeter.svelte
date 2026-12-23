@@ -41,12 +41,12 @@
       <span class="used">{formatNumber(row.used)}</span>
       <span class="sep" aria-hidden="true">/</span>
     {/if}
-    <span class="limit" class:word={row.limit === null}>{limitText}</span>
+    <span class={['limit', { word: row.limit === null }]}>{limitText}</span>
     {#if row.used === null && row.limit !== null && unit}<span class="unit">{unit}</span>{/if}
   </span>
-  <span class="gauge" class:open={row.share === null} aria-hidden="true">
+  <span class={['gauge', { open: row.share === null }]} aria-hidden="true">
     {#each { length: SEGMENTS }, index (index)}
-      <span class="seg" class:on={index < filled}></span>
+      <span class={['seg', { on: index < filled }]}></span>
     {/each}
   </span>
   {#if row.reached}<span class="flag">{m.plan_limit_reached()}</span>{/if}

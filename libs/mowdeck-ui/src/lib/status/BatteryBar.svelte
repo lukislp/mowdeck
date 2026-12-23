@@ -17,7 +17,7 @@
 
 <div class="md-battery" data-tone={tone} aria-hidden="true">
   {#each Array.from({ length: 10 }, (_, i) => i) as index (index)}
-    <span class:on={index < lit}></span>
+    <span class={{ on: index < lit }}></span>
   {/each}
 </div>
 

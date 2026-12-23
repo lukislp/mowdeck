@@ -47,7 +47,7 @@
     <dt>{m.op_pay_kpi_net_month()}</dt>
     <dd data-testid="payments-kpi-net">
       {#each thisMonth as row (row.currency)}
-        <span class:negative={row.net < 0}>{money(row.net, row.currency)}</span>
+        <span class={{ negative: row.net < 0 }}>{money(row.net, row.currency)}</span>
       {:else}
         <span class="none">{m.op_pay_none()}</span>
       {/each}
@@ -56,7 +56,7 @@
   <div>
     <dt>{m.op_pay_kpi_open_refunds()}</dt>
     <dd data-testid="payments-kpi-refunds" data-value={openRefunds}>
-      <span class:alert={openRefunds > 0}>{formatNumber(openRefunds)}</span>
+      <span class={{ alert: openRefunds > 0 }}>{formatNumber(openRefunds)}</span>
     </dd>
   </div>
 </dl>

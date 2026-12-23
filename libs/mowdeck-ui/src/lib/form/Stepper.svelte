@@ -81,7 +81,7 @@
   $effect(() => () => clearTimeout(timer));
 </script>
 
-<div class="md-stepper" class:pending={pending || draft !== null}>
+<div class={['md-stepper', { pending: pending || draft !== null }]}>
   <span class="label" id="{id}-label">{label}</span>
   <div class="row">
     <button

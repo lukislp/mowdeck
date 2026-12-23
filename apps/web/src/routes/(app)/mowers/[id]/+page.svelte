@@ -1484,8 +1484,7 @@
     </div>
 
     <section
-      class="plan"
-      class:expanded={mapExpanded || (phone && spotFlow.active)}
+      class={['plan', { expanded: mapExpanded || (phone && spotFlow.active) }]}
       aria-label={m.detail_areas()}
       data-tour="map"
     >
@@ -1670,8 +1669,7 @@
           </span>
           {#if zonesOverview?.zones.length}
             <a
-              class="zone-chip"
-              class:is-in={!!zoneNow}
+              class={['zone-chip', { 'is-in': !!zoneNow }]}
               href="/mowers/{id}/zones"
               data-testid="mower-zone"
             >
