@@ -98,11 +98,11 @@
       </legend>
       <ul>
         {#each rows as device (device.device_name)}
-          {@const state = deviceState(device)}
-          {@const online = ONLINE[onlineState(device)]}
-          {@const key = idPart(device.device_name)}
-          {@const reason = why(state)}
-          {@const failure = failures[device.device_name]}
+          {const state = $derived(deviceState(device))}
+          {const online = $derived(ONLINE[onlineState(device)])}
+          {const key = $derived(idPart(device.device_name))}
+          {const reason = $derived(why(state))}
+          {const failure = $derived(failures[device.device_name])}
           <li
             class={['row', { off: state !== 'addable', failed: !!failure }]}
             data-testid="linked-device-{key}"

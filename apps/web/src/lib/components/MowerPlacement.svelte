@@ -118,7 +118,7 @@
     <h3 class="label">{m.placement_groups()}</h3>
     <ul class="toggles">
       {#each groups as group (group.id)}
-        {@const member = mower.group_ids.includes(group.id)}
+        {const member = $derived(mower.group_ids.includes(group.id))}
         <li>
           <button
             type="button"

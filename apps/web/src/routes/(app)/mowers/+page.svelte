@@ -230,7 +230,7 @@
     <span></span>
   </div>
   {#snippet card({ mower, snap }: (typeof rows)[number])}
-    {@const st = snap?.state}
+    {const st = $derived(snap?.state)}
     <MowerCard
       href="/mowers/{mower.id}"
       testid="mower-row-{mower.id}"
@@ -255,7 +255,7 @@
   <div data-testid="mower-list" data-tour="overview">
     {#if grouped}
       {#each sections as section (section.id)}
-        {@const open = !collapsed[section.id]}
+        {const open = $derived(!collapsed[section.id])}
         <section class="section" data-testid="mower-section-{section.id || 'other'}">
           <button
             type="button"

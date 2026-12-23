@@ -136,11 +136,11 @@
   {#if mowers.length}
     <ul class="lines">
       {#each mowers as mower (mower.id)}
-        {@const state = states[mower.id]}
+        {const state = $derived(states[mower.id])}
         <li data-testid="bulk-line-{mower.id}" data-outcome={state ?? ''}>
           <span class="name">{mower.name}</span>
           {#if state}
-            {@const look = bulkLine(state)}
+            {const look = $derived(bulkLine(state))}
             <ToneBadge tone={look.tone} glyph={look.glyph} label={look.label} value={state} />
           {/if}
         </li>

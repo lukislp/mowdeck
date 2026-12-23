@@ -91,7 +91,7 @@
         <StatusBadge activity="unknown" label={m.activity_no_telemetry()} />
       {/if}
       {#if ms}
-        {@const valuesAge = valuesAgeLabel(ms, clock.now)}
+        {const valuesAge = $derived(valuesAgeLabel(ms, clock.now))}
         <span class="age mono">{presenceLabel(ms, clock.now)}</span>
         {#if valuesAge}<span class="age mono values-age">{valuesAge}</span>{/if}
       {/if}

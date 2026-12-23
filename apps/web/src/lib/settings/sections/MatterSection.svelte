@@ -133,7 +133,7 @@
 {:else}
   <ul class="list" data-testid="matter-mowers" aria-label={m.nav_matter()}>
     {#each mowers as mower (mower.mower_id)}
-      {@const open = shown?.mower_id === mower.mower_id ? shown : null}
+      {const open = $derived(shown?.mower_id === mower.mower_id ? shown : null)}
       <li class="row" data-testid="matter-mower">
         <div class="head">
           <span class="name">{mower.name}</span>
@@ -176,7 +176,7 @@
         {/if}
 
         {#if open}
-          {@const qr = qrPath(open.qr_matrix)}
+          {const qr = $derived(qrPath(open.qr_matrix))}
           <div class="pairing" data-testid="matter-pairing">
             <svg
               class="qr"

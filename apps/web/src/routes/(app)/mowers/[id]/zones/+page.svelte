@@ -553,7 +553,7 @@
           {:else}
             <ol class="zones">
               {#each zones as zone (zone.id)}
-                {@const total = totals.get(zone.id)}
+                {const total = $derived(totals.get(zone.id))}
                 <li
                   class={[
                     'zone',
@@ -664,7 +664,7 @@
     {/if}
     {#snippet footer()}
       {#if sheet?.kind === 'delete'}
-        {@const zone = sheet.zone}
+        {const zone = $derived(sheet.zone)}
         <Button
           variant="danger"
           icon="trash"
@@ -676,7 +676,7 @@
           {m.zones_delete()}
         </Button>
       {:else if sheet?.kind === 'edit'}
-        {@const zone = sheet.zone}
+        {const zone = $derived(sheet.zone)}
         <div class="sheet-row">
           <Button
             variant="ghost"

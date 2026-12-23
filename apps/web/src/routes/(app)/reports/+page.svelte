@@ -338,7 +338,7 @@
             </thead>
             <tbody>
               {#each rows as row (row.mowerId)}
-                {@const dist = distance(row.distanceM)}
+                {const dist = $derived(distance(row.distanceM))}
                 <tr data-testid="report-row-{row.mowerId}">
                   <th scope="row">
                     <a href="/mowers/{row.mowerId}/health">{row.name}</a>

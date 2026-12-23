@@ -296,9 +296,9 @@
 {/snippet}
 
 {#snippet right(entry: CatalogueEntry)}
-  {@const via = implied.get(entry.key)}
-  {@const needed = entry.key === VIEW_KEY && viewLocked}
-  {@const warning = powerfulWarning(entry.key)}
+  {const via = $derived(implied.get(entry.key))}
+  {const needed = $derived(entry.key === VIEW_KEY && viewLocked)}
+  {const warning = $derived(powerfulWarning(entry.key))}
   <label class={['right', { locked: !!via || needed }]} data-key={entry.key}>
     <input
       type="checkbox"
@@ -327,7 +327,7 @@
 {/snippet}
 
 {#snippet row(token: Token)}
-  {@const included = includedOf(token)}
+  {const included = $derived(includedOf(token))}
   <li data-testid="token-row" data-name={token.name}>
     <span class="who">
       <span class="name">{token.name}</span>

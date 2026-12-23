@@ -32,7 +32,7 @@
 <PaymentsSection folio="01" label={m.op_pay_revenue()} testid="payments-revenue">
   <div class="block">
     {#each summary.revenue as revenue (revenue.currency)}
-      {@const code = revenue.currency.toUpperCase()}
+      {const code = $derived(revenue.currency.toUpperCase())}
       <div class="currency" data-testid="payments-revenue-{revenue.currency}">
         <DailyBars
           label={m.op_pay_revenue_net({ currency: code })}

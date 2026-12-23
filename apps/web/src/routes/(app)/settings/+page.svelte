@@ -172,7 +172,7 @@
 
   <div class="sections">
     {#each sections as section, index (section.anchor)}
-      {@const View = VIEWS[section.id]}
+      {const View = $derived(VIEWS[section.id])}
       <section
         id={section.anchor}
         class="section"

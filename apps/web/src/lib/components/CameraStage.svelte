@@ -354,9 +354,9 @@
   {/if}
   <div class={['tiles', { both: cam.both }]}>
     {#each [0, 1] as slot (slot)}
-      {@const tile = tileAt(slot)}
-      {@const live = !!tile && tile.status === 'live' && !failed}
-      {@const shownTile = !!tile && (slot === 0 || cam.both)}
+      {const tile = $derived(tileAt(slot))}
+      {const live = $derived(!!tile && tile.status === 'live' && !failed)}
+      {const shownTile = $derived(!!tile && (slot === 0 || cam.both))}
       <figure
         class={['tile', { hidden: !shownTile }]}
         data-testid={slot === 0 ? 'camera-tile' : 'camera-tile-right'}

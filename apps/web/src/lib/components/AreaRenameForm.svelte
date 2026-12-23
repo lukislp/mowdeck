@@ -9,6 +9,7 @@
 <script lang="ts">
   import { Button, Field } from '@mowdeck/ui';
   import { untrack } from 'svelte';
+  import { fromAction } from 'svelte/attachments';
 
   import { asProblem } from '#lib/api/problem.js';
   import { problemMessage } from '#lib/i18n.js';
@@ -84,7 +85,7 @@
   onsubmit={submit}
   data-testid="area-rename-form"
   data-rename-area={area.id}
-  use:focusOnMount
+  {@attach fromAction(focusOnMount)}
 >
   <Field
     id={fieldId}

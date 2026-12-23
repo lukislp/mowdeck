@@ -229,10 +229,10 @@
 {:else}
   <ul class="list" data-testid="schedules" data-tour="schedules">
     {#each schedules as schedule (schedule.id)}
-      {@const view = parsePreview(previews[schedule.id])}
-      {@const right = rightsOf(rights, schedule)}
-      {@const last = lastRuns[schedule.id]}
-      {@const mow = mowSummary(schedule)}
+      {const view = $derived(parsePreview(previews[schedule.id]))}
+      {const right = $derived(rightsOf(rights, schedule))}
+      {const last = $derived(lastRuns[schedule.id])}
+      {const mow = $derived(mowSummary(schedule))}
       <li
         class={['row', { off: !schedule.enabled }]}
         data-testid="schedule-row"

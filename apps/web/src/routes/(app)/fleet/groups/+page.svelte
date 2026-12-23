@@ -214,8 +214,8 @@
 {:else}
   <ul class="groups" data-testid="groups">
     {#each groups as group (group.id)}
-      {@const list = members(group.id)}
-      {@const right = rights[group.id] ?? { manage: false, bulk: false }}
+      {const list = $derived(members(group.id))}
+      {const right = $derived(rights[group.id] ?? { manage: false, bulk: false })}
       <li class="group" data-testid="group-{group.id}" data-name={group.name}>
         <div class="head">
           <span class="glyph"><Icon name="group" size={20} /></span>
@@ -359,10 +359,10 @@
   testid="group-members-sheet"
 >
   {#if membersOf}
-    {@const group = membersOf}
+    {const group = $derived(membersOf)}
     <ul class="toggles">
       {#each places?.mowers ?? [] as mower (mower.id)}
-        {@const member = mower.group_ids.includes(group.id)}
+        {const member = $derived(mower.group_ids.includes(group.id))}
         <li>
           <button
             type="button"

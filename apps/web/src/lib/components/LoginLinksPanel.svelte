@@ -150,7 +150,7 @@
 </script>
 
 {#snippet revokeNote(provider: LinkProvider, testid: string)}
-  {@const [before, after] = revokeParts(provider)}
+  {const [before, after] = $derived(revokeParts(provider))}
   <p class="revoke" data-testid={testid}>
     {before}{#if provider.revoke.href}<a
         href={provider.revoke.href}
@@ -179,8 +179,8 @@
     {#if linked.length > 0}
       <ul class="accounts">
         {#each linked as provider (provider.id)}
-          {@const link = linkOf(provider.id)}
-          {@const Mark = provider.mark}
+          {const link = $derived(linkOf(provider.id))}
+          {const Mark = $derived(provider.mark)}
           <li class="account" data-testid="{provider.id}-linked">
             <span class="glyph"><Mark size={20} /></span>
             <span class="body">
@@ -245,7 +245,7 @@
       {#if inApp}
         <p class="hint" data-testid="login-links-in-app">{m.login_links_in_app_hint()}</p>
       {:else if linking}
-        {@const Mark = linking.mark}
+        {const Mark = $derived(linking.mark)}
         <form
           class="add"
           onsubmit={(event) => startLink(event, linking)}
@@ -286,7 +286,7 @@
       {:else}
         <div class="connect" role="group" aria-label={m.login_links_connect()}>
           {#each available as provider (provider.id)}
-            {@const Mark = provider.mark}
+            {const Mark = $derived(provider.mark)}
             <Button
               variant="primary"
               label={provider.texts.link()}
