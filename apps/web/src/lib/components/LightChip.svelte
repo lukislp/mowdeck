@@ -43,9 +43,7 @@
 <button
   type="button"
   role="switch"
-  class="chip"
-  class:compact
-  class:pending
+  class={['chip', { compact, pending }]}
   aria-checked={on === true}
   aria-label={m.light_title()}
   aria-describedby={note ? `${uid}-note` : undefined}

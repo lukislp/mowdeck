@@ -15,7 +15,7 @@
   let { label, children, actions, flush = false, testid }: Props = $props();
 </script>
 
-<section class="md-panel" class:flush data-testid={testid}>
+<section class={['md-panel', { flush }]} data-testid={testid}>
   <div class="head">
     <h2>{label}</h2>
     {#if actions}<div class="actions">{@render actions()}</div>{/if}

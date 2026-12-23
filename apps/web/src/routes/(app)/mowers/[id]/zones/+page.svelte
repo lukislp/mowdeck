@@ -555,9 +555,10 @@
               {#each zones as zone (zone.id)}
                 {@const total = totals.get(zone.id)}
                 <li
-                  class="zone"
-                  class:is-current={zone.id === current}
-                  class:is-selected={zone.id === selected}
+                  class={[
+                    'zone',
+                    { 'is-current': zone.id === current, 'is-selected': zone.id === selected },
+                  ]}
                   data-testid="zone-row"
                   data-zone-id={zone.id}
                 >

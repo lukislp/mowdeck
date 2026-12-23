@@ -54,12 +54,12 @@
     data-tone={signalTone(bars)}
   >
     {#each { length: SIGNAL_BARS }, i (i)}
-      <span class="bar b{i + 1}" class:on={bars !== null && i < bars}></span>
+      <span class={[`bar b${i + 1}`, { on: bars !== null && i < bars }]}></span>
     {/each}
   </span>
 {/snippet}
 
-<div class="rx" class:stale data-testid="reception-panel">
+<div class={['rx', { stale }]} data-testid="reception-panel">
   {#if gnss}
     <div class="tile wide" data-testid="rx-gnss">
       <span class="label">{m.rx_rtk()}</span>

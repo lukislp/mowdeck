@@ -280,8 +280,7 @@
       {#each flow.turnOptions as option (option.value ?? 'mower')}
         {@const value = option.value ?? 'mower'}
         <label
-          class="turn"
-          class:mower={option.value === null}
+          class={['turn', { mower: option.value === null }]}
           data-value={value}
           data-checked={flow.settings.turnStyle === option.value ? 'true' : 'false'}
           data-disabled={option.disabled ? 'true' : 'false'}
@@ -297,7 +296,7 @@
           />
           <svg class="glyph" viewBox="0 0 24 24" aria-hidden="true">
             {#each TURN_GLYPHS[option.resolved] as stroke (stroke.d)}
-              <path d={stroke.d} class:reverse={stroke.reverse} />
+              <path d={stroke.d} class={{ reverse: stroke.reverse }} />
             {/each}
           </svg>
           <span class="turn-text">

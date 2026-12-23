@@ -61,12 +61,16 @@
     <span class="threshold" aria-hidden="true"></span>
     {#each bars as bar, i (bar.start)}
       <span
-        class="bar"
-        class:wet={bar.wet}
-        class:window={inWindow(bar)}
-        class:missing={bar.probability === null}
-        class:past={isPast(bar)}
-        class:now={i === nowIndex}
+        class={[
+          'bar',
+          {
+            wet: bar.wet,
+            window: inWindow(bar),
+            missing: bar.probability === null,
+            past: isPast(bar),
+            now: i === nowIndex,
+          },
+        ]}
         data-wet={bar.wet}
         style:--h="{Math.max(4, Math.round((bar.probability ?? 0) * 100))}%"
         aria-hidden="true"

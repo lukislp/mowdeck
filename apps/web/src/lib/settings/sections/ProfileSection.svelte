@@ -207,7 +207,7 @@
 
 <Panel label={m.account_password()}>
   <DemoLock testid="demo-lock-password">
-    <form class="form" class:focus={focusPassword} onsubmit={changePassword} novalidate>
+    <form class={['form', { focus: focusPassword }]} onsubmit={changePassword} novalidate>
       <Field
         id="current-password"
         type="password"

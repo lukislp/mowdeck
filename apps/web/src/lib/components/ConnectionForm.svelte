@@ -119,7 +119,7 @@
 {#snippet options(list: OptionSchema[])}
   {#each list as option (option.key)}
     {#if !option.group}
-      <div class="cell" class:wide={option.type === 'boolean'}>{@render input(option)}</div>
+      <div class={['cell', { wide: option.type === 'boolean' }]}>{@render input(option)}</div>
     {:else if firstOfGroup(option, list)}
       {@const members = groupMembers(schema, option.group)}
       <fieldset class="group wide" data-testid="group-{option.group}">
@@ -153,7 +153,7 @@
           {@const value = state.values[option.key] ?? ''}
           <div class="readout">
             <dt>{optionLabel(schema.kind, option)}</dt>
-            <dd class:unset={!value} data-testid="managed-{option.key}">
+            <dd class={{ unset: !value }} data-testid="managed-{option.key}">
               {value || m.linked_managed_empty()}
             </dd>
           </div>

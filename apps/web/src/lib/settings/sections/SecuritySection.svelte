@@ -210,7 +210,9 @@
     <li>
       <a class="gauge" href="#profile" data-testid="security-gauge-password">
         <span class="g-label">{m.sec_gauge_password()}</span>
-        <span class="g-value" class:warn={!overview.password_set || overview.must_change_password}>
+        <span
+          class={['g-value', { warn: !overview.password_set || overview.must_change_password }]}
+        >
           {overview.must_change_password
             ? m.sec_password_must_change()
             : overview.password_set
@@ -292,9 +294,7 @@
       <ol class="sessions">
         {#each sessions as session (session.id)}
           <li
-            class="session"
-            class:current={session.current}
-            class:flagged={session.id === flaggedId}
+            class={['session', { current: session.current, flagged: session.id === flaggedId }]}
             data-testid="session-{session.current ? 'current' : session.id}"
           >
             <span class="mark" aria-hidden="true">

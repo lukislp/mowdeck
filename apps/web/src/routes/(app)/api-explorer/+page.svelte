@@ -40,7 +40,7 @@
 
 <div class="explorer">
   <section class="brief" data-testid="api-explorer-note">
-    <p class="note" class:demo={data.resetHours !== null}>
+    <p class={['note', { demo: data.resetHours !== null }]}>
       {#if data.resetHours !== null}
         <span class="tag">{m.demo_badge()}</span>
         {m.api_explorer_demo_note({ hours: data.resetHours })}

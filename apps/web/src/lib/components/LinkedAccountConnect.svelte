@@ -136,8 +136,7 @@
             type="button"
             role="radio"
             id="{idPrefix}-provider-{option.provider}"
-            class="tile"
-            class:selected
+            class={['tile', { selected }]}
             aria-checked={selected}
             tabindex={selected ? 0 : -1}
             disabled={pending}

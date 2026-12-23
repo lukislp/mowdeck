@@ -80,8 +80,7 @@
 </script>
 
 <form
-  class="rename"
-  class:compact
+  class={['rename', { compact }]}
   onsubmit={submit}
   data-testid="area-rename-form"
   data-rename-area={area.id}

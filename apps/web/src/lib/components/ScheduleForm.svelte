@@ -392,7 +392,7 @@
         bind:value={form.name}
         error={err('name')}
       />
-      <div class="target" class:split={targetKinds.length > 1}>
+      <div class={['target', { split: targetKinds.length > 1 }]}>
         {#if targetKinds.length > 1}
           <SegmentedControl
             label={m.sched_target()}

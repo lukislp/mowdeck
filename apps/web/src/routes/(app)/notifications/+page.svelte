@@ -146,8 +146,7 @@
           <li>
             <button
               type="button"
-              class="item"
-              class:unread={!item.read}
+              class={['item', { unread: !item.read }]}
               data-testid="inbox-item"
               data-kind={item.kind}
               data-unread={!item.read}

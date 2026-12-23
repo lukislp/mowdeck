@@ -147,7 +147,7 @@
           {#each LIMIT_KEYS as key (key)}
             <div>
               <dt>{limitLabel(key)}</dt>
-              <dd class:open={plan.limits[key] === null || plan.limits[key] === undefined}>
+              <dd class={{ open: plan.limits[key] === null || plan.limits[key] === undefined }}>
                 {plan.limits[key] === null || plan.limits[key] === undefined
                   ? m.plan_unlimited()
                   : formatNumber(plan.limits[key] ?? 0)}

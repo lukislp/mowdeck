@@ -21,9 +21,7 @@
 </script>
 
 <span
-  class="md-badge"
-  class:large={size === 'large'}
-  class:dashed={stale || activity === 'offline'}
+  class={['md-badge', { large: size === 'large', dashed: stale || activity === 'offline' }]}
   data-tone={tone}
   data-activity={activity}
 >

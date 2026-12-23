@@ -74,7 +74,7 @@
   <span class="brand" aria-hidden="true">{brand}</span>
   <ul>
     {#each items as item, index (item.id)}
-      <li class:overflow={index >= kept}>
+      <li class={{ overflow: index >= kept }}>
         <a
           class="item"
           href={item.href}

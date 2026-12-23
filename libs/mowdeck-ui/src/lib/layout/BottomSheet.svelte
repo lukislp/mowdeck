@@ -167,9 +167,7 @@
 
 {#if open}
   <section
-    class="md-bottom-sheet"
-    class:dragging={dragHeight !== null}
-    class:edge={safeArea}
+    class={['md-bottom-sheet', { dragging: dragHeight !== null, edge: safeArea }]}
     aria-label={label}
     data-testid={testid}
     data-snap={current}
@@ -193,7 +191,7 @@
       >
         <span class="level" aria-hidden="true">
           {#each allowed as s, i (s)}
-            <span class="pip" class:on={i <= level}></span>
+            <span class={['pip', { on: i <= level }]}></span>
           {/each}
         </span>
       </button>

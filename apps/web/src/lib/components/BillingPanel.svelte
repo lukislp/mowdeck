@@ -134,7 +134,7 @@
       <ul class="offers">
         {#each status.plans as plan (plan.key)}
           {@const current = plan.key === currentPlan}
-          <li class="offer" class:current data-testid="billing-plan-{plan.key}">
+          <li class={['offer', { current }]} data-testid="billing-plan-{plan.key}">
             <div class="what">
               <span class="name">{planTitle(plan)}</span>
               <span class="price">{formatPrice(plan.price, status.currency)}</span>

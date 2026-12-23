@@ -280,7 +280,7 @@
         <fieldset class="families">
           <legend class="label">{m.ai_provider_family()}</legend>
           {#each families as option (option.key)}
-            <label class="family" class:chosen={form.family === option.key}>
+            <label class={['family', { chosen: form.family === option.key }]}>
               <input
                 type="radio"
                 name="family"

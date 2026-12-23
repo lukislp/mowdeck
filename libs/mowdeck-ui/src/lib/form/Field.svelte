@@ -39,7 +39,7 @@
   }: Props = $props();
 </script>
 
-<div class="md-field" class:invalid={!!error}>
+<div class={['md-field', { invalid: !!error }]}>
   <label for={id}>{label}</label>
   <input
     {id}
@@ -54,7 +54,7 @@
     {disabled}
     data-testid={testid}
     spellcheck={mono ? 'false' : undefined}
-    class:mono
+    class={{ mono }}
     aria-invalid={error ? 'true' : undefined}
     aria-describedby={error ? `${id}-error` : hint ? `${id}-hint` : undefined}
     bind:value

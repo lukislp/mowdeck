@@ -74,8 +74,7 @@
 </script>
 
 <div
-  class="stop-bar"
-  class:rail
+  class={['stop-bar', { rail }]}
   bind:clientHeight={height}
   bind:clientWidth={width}
   data-testid="stop-bar"

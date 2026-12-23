@@ -36,7 +36,7 @@
 {#if !demo.active}
   {@render children()}
 {:else if variant === 'block'}
-  <div class="md-demo-lock" class:inset data-testid={testid}>
+  <div class={['md-demo-lock', { inset }]} data-testid={testid}>
     <p class="plate" id={noteId}>
       <span class="tape" aria-hidden="true"></span>
       <span class="words">

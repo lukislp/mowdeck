@@ -122,9 +122,7 @@
 </script>
 
 <article
-  class="account"
-  class:failing={status === 'failing'}
-  class:disabled={status === 'disabled'}
+  class={['account', { failing: status === 'failing', disabled: status === 'disabled' }]}
   data-testid="linked-account"
   data-email={identity}
   data-provider={account.provider}

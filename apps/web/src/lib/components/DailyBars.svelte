@@ -58,8 +58,7 @@
     <line class="peak-line" x1="0" y1="0.5" x2={WIDTH} y2="0.5" />
     {#each bars as bar, i (days[i])}
       <rect
-        class="bar"
-        class:today={i === bars.length - 1}
+        class={['bar', { today: i === bars.length - 1 }]}
         x={bar.x}
         y={bar.y}
         width={bar.width}

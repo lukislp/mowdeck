@@ -28,7 +28,7 @@
   let { title, meta, backHref, backLabel, actions, status, stackActions = false }: Props = $props();
 </script>
 
-<header class="md-top" class:stack={stackActions && !!actions}>
+<header class={['md-top', { stack: stackActions && !!actions }]}>
   {#if backHref}
     <a class="back" href={backHref} aria-label={backLabel}><Icon name="back" size={22} /></a>
   {/if}

@@ -42,7 +42,7 @@
 <svelte:window onkeydown={keydown} />
 
 {#if open}
-  <div class="md-sheet" class:wide role="dialog" aria-label={title} data-testid={testid}>
+  <div class={['md-sheet', { wide }]} role="dialog" aria-label={title} data-testid={testid}>
     <div class="head">
       <h2>{title}</h2>
       <button type="button" class="close" aria-label={closeLabel} onclick={onclose}>
