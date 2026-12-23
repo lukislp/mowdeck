@@ -155,7 +155,7 @@
       data-testid="bridge-device-list"
     >
       {#each flow.sorted as device (device.address)}
-        {@const expected = isExpected(device, flow.expectedName)}
+        {const expected = $derived(isExpected(device, flow.expectedName))}
         <button
           type="button"
           role="radio"

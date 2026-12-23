@@ -446,7 +446,7 @@
         {/if}
         <div class="dials">
           {#if options.obstacleLaps}
-            {@const limits = options.obstacleLaps}
+            {const limits = $derived(options.obstacleLaps)}
             <div
               class="dial"
               role="group"
@@ -489,7 +489,7 @@
             </div>
           {/if}
           {#if options.progress}
-            {@const limits = options.progress}
+            {const limits = $derived(options.progress)}
             <div
               class="dial"
               role="group"

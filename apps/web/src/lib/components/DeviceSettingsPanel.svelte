@@ -108,10 +108,10 @@
       <section class="group" data-group={section.group}>
         <h3>{groupLabel(section.group)}</h3>
         {#each section.specs as spec (spec.key)}
-          {@const row = rowOf(spec)}
-          {@const note = noteOf(row)}
-          {@const label = settingLabel(spec.key)}
-          {@const hint = settingHint(spec.key)}
+          {const row = $derived(rowOf(spec))}
+          {const note = $derived(noteOf(row))}
+          {const label = $derived(settingLabel(spec.key))}
+          {const hint = $derived(settingHint(spec.key))}
           <div
             class="row"
             data-testid="setting-{spec.key}"
@@ -176,9 +176,9 @@
               {/if}
               {#if hint}<p class="hint">{hint}</p>{/if}
             {:else}
-              {@const draft = windowDraft(spec, row)}
-              {@const on = row.value !== null && row.value !== undefined}
-              {@const problem = valueProblem(spec, draft)}
+              {const draft = $derived(windowDraft(spec, row))}
+              {const on = $derived(row.value !== null && row.value !== undefined)}
+              {const problem = $derived(valueProblem(spec, draft))}
               <Switch
                 id="setting-{spec.key}-input"
                 {label}

@@ -46,7 +46,7 @@
     {#if onboarding.factsLoaded}
       <StepMeter steps={onboarding.steps} testid="setup-card-meter" />
       {#if next}
-        {@const text = stepText(next.key)}
+        {const text = $derived(stepText(next.key))}
         <p class="eyebrow">{fresh ? m.onboarding_card_welcome() : m.onboarding_card_next()}</p>
         <h2 id="setup-card-title" data-step={next.key}>{text.title}</h2>
         <p class="text">{text.text}</p>

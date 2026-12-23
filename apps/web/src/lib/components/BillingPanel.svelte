@@ -133,7 +133,7 @@
       <h4 id="billing-plans-head">{m.billing_plans()}</h4>
       <ul class="offers">
         {#each status.plans as plan (plan.key)}
-          {@const current = plan.key === currentPlan}
+          {const current = $derived(plan.key === currentPlan)}
           <li class={['offer', { current }]} data-testid="billing-plan-{plan.key}">
             <div class="what">
               <span class="name">{planTitle(plan)}</span>
@@ -207,8 +207,8 @@
       {:else}
         <ul class="invoices">
           {#each account.invoices as invoice, index (invoiceKey(invoice.number, invoice.issued_at, index))}
-            {@const hosted = purchasable ? safeExternalUrl(invoice.hosted_url) : null}
-            {@const pdf = purchasable ? safeExternalUrl(invoice.pdf_url) : null}
+            {const hosted = $derived(purchasable ? safeExternalUrl(invoice.hosted_url) : null)}
+            {const pdf = $derived(purchasable ? safeExternalUrl(invoice.pdf_url) : null)}
             <li class="invoice" data-status={invoice.status}>
               <span class="number">{invoice.number ?? m.billing_invoice_no_number()}</span>
               <span class="date">{formatDate(invoice.issued_at)}</span>

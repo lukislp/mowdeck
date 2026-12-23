@@ -52,15 +52,15 @@
       {/if}
     </g>
     {#each later as angle, i (i)}
-      {@const p = rim(angle, 44)}
+      {const p = $derived(rim(angle, 44))}
       <g class="mark" style:opacity={1 - i * 0.15}>
         <circle cx={p.x} cy={p.y} r="5" />
         <text x={p.x} y={p.y} dy="0.35em">{i + 2}</text>
       </g>
     {/each}
     {#if next !== null}
-      {@const a = rim(next, 44)}
-      {@const b = rim(next + 180, 44)}
+      {const a = $derived(rim(next, 44))}
+      {const b = $derived(rim(next + 180, 44))}
       <line class="axis" x1={b.x} y1={b.y} x2={a.x} y2={a.y} />
       <circle class="needle" cx={a.x} cy={a.y} r="5.5" />
       <text class="needle-index" x={a.x} y={a.y} dy="0.35em">1</text>

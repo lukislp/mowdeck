@@ -140,8 +140,8 @@
 {:else if !detail}
   <p class="pad quiet" role="status"><SlowLoading /></p>
 {:else}
-  {@const assigned = detail.assigned}
-  {@const effective = detail.effective}
+  {const assigned = $derived(detail.assigned)}
+  {const effective = $derived(detail.effective)}
   <div class="layout" data-testid="operator-account">
     <section class="card" aria-labelledby="facts-head">
       <h2 id="facts-head">{m.op_account_facts()}</h2>

@@ -122,7 +122,7 @@
   <CameraStage {mowerId} {mowerName} {position} {fullscreen} bind:viewer />
 
   {#if viewer}
-    {@const v = viewer}
+    {const v = $derived(viewer)}
     <div class="controls">
       {#if cameraOptions.length > 1}
         <div

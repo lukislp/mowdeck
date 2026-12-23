@@ -63,9 +63,9 @@
   <p class="intro">{m.maint_intro()}</p>
   <ul class="actions">
     {#each actions as action (action)}
-      {@const text = actionText(action)}
-      {@const blocker = blockers[action] ?? null}
-      {@const result = results[action]}
+      {const text = $derived(actionText(action))}
+      {const blocker = $derived(blockers[action] ?? null)}
+      {const result = $derived(results[action])}
       <li class="action" data-testid="maint-{action}" data-blocked={blocker ?? 'none'}>
         <div class="text">
           <span class="name">{text.label}</span>

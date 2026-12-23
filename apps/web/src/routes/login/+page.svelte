@@ -447,7 +447,7 @@
   {#if !demo.loaded}
     <!-- the installation's config decides between the demo entry and the sign-in forms -->
   {:else if demo.config}
-    {@const sandbox = demo.config.sandbox}
+    {const sandbox = $derived(demo.config.sandbox)}
     <section class="demo" data-testid="login-demo" data-mode={sandbox ? 'sandbox' : 'shared'}>
       <span class="badge" data-testid="login-demo-badge">{m.demo_badge()}</span>
       {#if fullLeft !== null}

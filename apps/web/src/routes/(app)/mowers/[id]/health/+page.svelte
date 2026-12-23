@@ -310,7 +310,7 @@
         </div>
         <div class="hero-value mono" data-testid="health-blade-since">
           {#if meter}
-            {@const since = duration(meter.hours)}
+            {const since = $derived(duration(meter.hours))}
             {since.text}<small>{since.unit}</small>
           {:else}
             —
@@ -531,7 +531,7 @@
         {#if errors.length}
           <ul class="rows">
             {#each errors as row (row.code)}
-              {@const meaning = meanings[row.code]}
+              {const meaning = $derived(meanings[row.code])}
               <li>
                 <span class="code mono"><Icon name="alert" size={16} />{errorLabel(row.code)}</span>
                 {#if meaning?.known}

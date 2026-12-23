@@ -33,10 +33,10 @@
       referenceLabel={m.problem_reference()}
     />
   {:else if deletions}
-    {@const months = deletions.months.map((d) => d.month)}
-    {@const first = monthLabel(months[0] ?? '', locale)}
-    {@const last = monthLabel(months[months.length - 1] ?? '', locale)}
-    {@const completed = deletions.months.map((d) => d.completed)}
+    {const months = $derived(deletions.months.map((d) => d.month))}
+    {const first = $derived(monthLabel(months[0] ?? '', locale))}
+    {const last = $derived(monthLabel(months[months.length - 1] ?? '', locale))}
+    {const completed = $derived(deletions.months.map((d) => d.completed))}
     <div class="block">
       <DailyBars
         label={m.op_pay_del_completed()}

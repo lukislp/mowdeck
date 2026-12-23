@@ -136,8 +136,8 @@
   {#if onboarding.factsLoaded}
     <ol class="steps" data-testid="setup-steps">
       {#each steps as step, index (step.key)}
-        {@const text = stepText(step.key)}
-        {@const open = expanded === step.key}
+        {const text = $derived(stepText(step.key))}
+        {const open = $derived(expanded === step.key)}
         <li class="step" data-state={step.state} data-testid="setup-step-{step.key}">
           <h2 class="step-head">
             <button

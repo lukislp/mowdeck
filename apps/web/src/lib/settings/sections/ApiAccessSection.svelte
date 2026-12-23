@@ -272,7 +272,7 @@
     {#if active.length}
       <ul class="tokens" data-testid="pat-list" aria-label={m.pat_list_title()}>
         {#each active as token (token.id)}
-          {@const left = lifeLeft(token, now)}
+          {const left = $derived(lifeLeft(token, now))}
           <li
             data-testid="pat-row"
             data-name={token.name}
@@ -348,7 +348,7 @@
         <legend class="label">{m.pat_scopes()}</legend>
         <div class="scopes">
           {#each SCOPES as key, index (key)}
-            {@const needed = key === VIEW_SCOPE && locked}
+            {const needed = $derived(key === VIEW_SCOPE && locked)}
             <label class={['scope', { on: scopes.includes(key), locked: needed }]}>
               <input
                 type="checkbox"
