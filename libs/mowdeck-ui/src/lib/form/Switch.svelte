@@ -35,7 +35,7 @@
   }
 </script>
 
-<div class="md-switch" class:disabled>
+<div class={['md-switch', { disabled }]}>
   <span class="text">
     <label for={id}>{label}</label>
     {#if hint}<span class="hint" id="{id}-hint">{hint}</span>{/if}

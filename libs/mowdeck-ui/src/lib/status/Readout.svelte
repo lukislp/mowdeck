@@ -50,7 +50,7 @@
   });
 </script>
 
-<div class="md-readout {size}" class:flash class:pending data-testid={testid}>
+<div class={[`md-readout ${size}`, { flash, pending }]} data-testid={testid}>
   <span class="label">{label}</span>
   {#if value === null}
     <span class="empty">{emptyText}</span>

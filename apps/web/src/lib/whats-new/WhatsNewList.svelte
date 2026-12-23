@@ -43,7 +43,7 @@
       <ul>
         {#each release.entries as entry (entry.id)}
           <li data-testid="whats-new-entry">
-            <span class="kind" class:fix={entry.kind === 'fix'}>
+            <span class={['kind', { fix: entry.kind === 'fix' }]}>
               {entry.kind === 'fix' ? m.whatsnew_kind_fix() : m.whatsnew_kind_feature()}
             </span>
             <span class="text">{entryText(entry, locale)}</span>

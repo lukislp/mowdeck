@@ -72,7 +72,9 @@
                 <td class="num">{money(row.gross, revenue.currency)}</td>
                 <td class="num">{money(row.tax, revenue.currency)}</td>
                 <td class="num">{money(row.refunded, revenue.currency)}</td>
-                <td class="num" class:negative={row.net < 0}>{money(row.net, revenue.currency)}</td>
+                <td class={['num', { negative: row.net < 0 }]}>
+                  {money(row.net, revenue.currency)}
+                </td>
                 <td class="num">{formatNumber(row.invoices)}</td>
               </tr>
             {/each}

@@ -271,7 +271,7 @@
 {#if tour.running && step && text}
   <div class="tour" data-testid="tour" data-step={step.id}>
     <!-- Catches every click on the page while the tour runs; dimmed itself when nothing is framed. -->
-    <div class="catch" class:dim={!box} aria-hidden="true"></div>
+    <div class={['catch', { dim: !box }]} aria-hidden="true"></div>
     {#if box}
       <div
         class="frame"
@@ -293,10 +293,14 @@
       bind:this={card}
       bind:offsetHeight={cardHeight}
       bind:offsetWidth={cardWidth}
-      class="card"
-      class:docked={placement.dock !== null}
-      class:dock-top={placement.dock === 'top'}
-      class:dock-bottom={placement.dock === 'bottom'}
+      class={[
+        'card',
+        {
+          docked: placement.dock !== null,
+          'dock-top': placement.dock === 'top',
+          'dock-bottom': placement.dock === 'bottom',
+        },
+      ]}
       style:top={placement.dock ? null : `${placement.top}px`}
       style:left={placement.dock ? null : `${placement.left}px`}
       role="dialog"
@@ -316,7 +320,7 @@
       </div>
       <ol class="scale" aria-hidden="true">
         {#each ticks as i (i)}
-          <li class:past={i < progress.current - 1} class:now={i === progress.current - 1}></li>
+          <li class={{ past: i < progress.current - 1, now: i === progress.current - 1 }}></li>
         {/each}
       </ol>
       <h2 class="title" id="{titleId}-title" data-testid="tour-title">{text.title}</h2>

@@ -39,14 +39,13 @@ destructive account actions (never the stop colours). -->
 </script>
 
 {#if href}
-  <a class="md-button {variant}" class:full {href} aria-label={label} data-testid={testid}>
+  <a class={[`md-button ${variant}`, { full }]} {href} aria-label={label} data-testid={testid}>
     {#if icon}<Icon name={icon} size={18} />{/if}
     {#if children}<span>{@render children()}</span>{/if}
   </a>
 {:else}
   <button
-    class="md-button {variant}"
-    class:full
+    class={[`md-button ${variant}`, { full }]}
     {type}
     disabled={disabled || pending}
     aria-busy={pending ? 'true' : undefined}

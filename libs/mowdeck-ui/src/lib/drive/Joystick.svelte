@@ -164,10 +164,7 @@
 <!-- svelte-ignore a11y_no_noninteractive_tabindex, a11y_no_noninteractive_element_interactions -->
 <div
   bind:this={pad}
-  class="md-joystick"
-  class:engaged
-  class:disabled
-  class:overlay
+  class={['md-joystick', { engaged, disabled, overlay }]}
   role="application"
   aria-roledescription="joystick"
   aria-label={label}

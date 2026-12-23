@@ -37,8 +37,7 @@
 </script>
 
 <div
-  class="md-command-bar"
-  class:rail
+  class={['md-command-bar', { rail }]}
   role="toolbar"
   aria-label={label}
   aria-orientation={rail ? 'vertical' : 'horizontal'}
@@ -49,9 +48,10 @@
       {#each actions as action (action.id)}
         <button
           type="button"
-          class="command"
-          class:primary={action.primary && action.enabled}
-          class:pending={action.pending}
+          class={[
+            'command',
+            { primary: action.primary && action.enabled, pending: action.pending },
+          ]}
           data-command={action.id}
           disabled={!action.enabled || action.pending}
           aria-busy={action.pending ? 'true' : undefined}

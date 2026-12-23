@@ -19,11 +19,10 @@
 </script>
 
 <span
-  class="badge"
+  class={['badge', { dashed: tone === 'offline' }]}
   data-tone={tone}
   data-value={value}
   data-testid={testid}
-  class:dashed={tone === 'offline'}
 >
   <svg viewBox="0 0 12 12" aria-hidden="true" focusable="false">
     {#if glyph === 'check'}

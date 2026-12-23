@@ -32,8 +32,7 @@
 </script>
 
 <section
-  class="job"
-  class:paused={job.paused}
+  class={['job', { paused: job.paused }]}
   aria-label={m.job_title()}
   data-testid="job-card"
   data-paused={job.paused ? 'true' : 'false'}
@@ -51,8 +50,7 @@
   </header>
 
   <p
-    class="area"
-    class:dim={job.area.kind !== 'area'}
+    class={['area', { dim: job.area.kind !== 'area' }]}
     data-testid="job-area"
     data-kind={job.area.kind}
   >
@@ -70,7 +68,7 @@
       data-testid="job-progress"
     >
       {#each { length: JOB_TICKS }, i (i)}
-        <span class="tick" class:on={i < lit}></span>
+        <span class={['tick', { on: i < lit }]}></span>
       {/each}
     </div>
   {:else}

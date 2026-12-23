@@ -22,7 +22,7 @@
   let { nav, children, navOnPhone = true }: Props = $props();
 </script>
 
-<div class="md-shell" class:phone-nav={navOnPhone}>
+<div class={['md-shell', { 'phone-nav': navOnPhone }]}>
   <div class="nav">{@render nav()}</div>
   <main class="main" id="main">{@render children()}</main>
 </div>

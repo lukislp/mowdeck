@@ -67,7 +67,7 @@
       {#each gaps as item, rank (item.index)}
         {@const active = selected === item.index}
         {@const around = active ? areaOf(item.gap) : null}
-        <li class="item" class:active>
+        <li class={['item', { active }]}>
           <button
             type="button"
             class="pick"

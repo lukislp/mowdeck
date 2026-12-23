@@ -327,9 +327,7 @@
 </script>
 
 <div
-  class="stage"
-  class:compact
-  class:fullscreen
+  class={['stage', { compact, fullscreen }]}
   bind:this={stage}
   data-testid="camera-stage"
   data-layout={layoutName}
@@ -354,14 +352,13 @@
       {/if}
     </div>
   {/if}
-  <div class="tiles" class:both={cam.both}>
+  <div class={['tiles', { both: cam.both }]}>
     {#each [0, 1] as slot (slot)}
       {@const tile = tileAt(slot)}
       {@const live = !!tile && tile.status === 'live' && !failed}
       {@const shownTile = !!tile && (slot === 0 || cam.both)}
       <figure
-        class="tile"
-        class:hidden={!shownTile}
+        class={['tile', { hidden: !shownTile }]}
         data-testid={slot === 0 ? 'camera-tile' : 'camera-tile-right'}
         data-slot={slot}
         data-status={tile?.status ?? ''}
@@ -370,8 +367,7 @@
       >
         <canvas
           bind:this={canvases[slot]}
-          class="picture"
-          class:hidden={!fake || !live || !shownTile}
+          class={['picture', { hidden: !fake || !live || !shownTile }]}
           width="640"
           height="360"
           aria-label={tile
@@ -385,8 +381,7 @@
         ></canvas>
         <video
           bind:this={videos[slot]}
-          class="picture"
-          class:hidden={fake || !cam.session || !shownTile || (!live && !relay)}
+          class={['picture', { hidden: fake || !cam.session || !shownTile || (!live && !relay) }]}
           autoplay
           muted
           playsinline
@@ -413,7 +408,7 @@
               {#if tile.side}<span class="side" aria-hidden="true">
                   {tile.side === 'left' ? m.camera_side_left_short() : m.camera_side_right_short()}
                 </span>{/if}
-              <span class:sr-only={compact}>{tileName(tile)}</span>
+              <span class={{ 'sr-only': compact }}>{tileName(tile)}</span>
               {#if tileStats(tile)}<span class="stats">{tileStats(tile)}</span>{/if}
             </figcaption>
           {/if}

@@ -46,7 +46,7 @@
   }: Props = $props();
 </script>
 
-<a class="md-mower-row" class:stale {href} data-testid={testid} data-activity={activity}>
+<a class={['md-mower-row', { stale }]} {href} data-testid={testid} data-activity={activity}>
   <span class="ident">
     <span class="name">{name}</span>
     {#if error}
@@ -56,7 +56,7 @@
     {/if}
   </span>
   <span class="badge"><StatusBadge {activity} label={activityLabel} {stale} /></span>
-  <span class="battery" class:low={battery !== null && Number(battery) < 20}>
+  <span class={['battery', { low: battery !== null && Number(battery) < 20 }]}>
     {#if charging}<Icon name="bolt" size={14} />{/if}
     <span class="mono">{battery ?? '--'}</span><span class="unit">%</span>
   </span>

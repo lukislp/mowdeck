@@ -104,9 +104,7 @@
           {@const reason = why(state)}
           {@const failure = failures[device.device_name]}
           <li
-            class="row"
-            class:off={state !== 'addable'}
-            class:failed={!!failure}
+            class={['row', { off: state !== 'addable', failed: !!failure }]}
             data-testid="linked-device-{key}"
             data-state={state}
           >

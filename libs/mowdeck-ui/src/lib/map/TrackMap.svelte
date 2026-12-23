@@ -504,8 +504,7 @@
 </script>
 
 <div
-  class="md-track-map"
-  class:bare
+  class={['md-track-map', { bare }]}
   data-testid={testid}
   data-layer={chosen?.id ?? (rasterUrl ? 'tiles' : 'grid')}
   data-zoom={zoomNow ?? undefined}

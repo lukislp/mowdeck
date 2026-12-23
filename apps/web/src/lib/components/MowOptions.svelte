@@ -375,7 +375,7 @@
 {/if}
 
 {#if options}
-  <div class="more" class:open={moreOpen} data-testid="{prefix}-more">
+  <div class={['more', { open: moreOpen }]} data-testid="{prefix}-more">
     <button
       type="button"
       class="more-toggle"

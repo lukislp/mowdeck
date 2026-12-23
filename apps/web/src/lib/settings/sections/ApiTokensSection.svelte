@@ -290,7 +290,7 @@
 </script>
 
 {#snippet chip(key: string)}
-  <li class="chip" class:powerful={POWERFUL.has(key)} data-key={key} title={key}>
+  <li class={['chip', { powerful: POWERFUL.has(key) }]} data-key={key} title={key}>
     {#if POWERFUL.has(key)}<Icon name="bolt" size={12} />{/if}{permissionShort(key)}
   </li>
 {/snippet}
@@ -299,7 +299,7 @@
   {@const via = implied.get(entry.key)}
   {@const needed = entry.key === VIEW_KEY && viewLocked}
   {@const warning = powerfulWarning(entry.key)}
-  <label class="right" class:locked={!!via || needed} data-key={entry.key}>
+  <label class={['right', { locked: !!via || needed }]} data-key={entry.key}>
     <input
       type="checkbox"
       data-testid="token-perm-{entry.key}"
@@ -385,8 +385,7 @@
     </div>
     <!-- Announces the copy; "copied" is already on the button, only the manual hint is shown. -->
     <p
-      class="secret-status"
-      class:md-visually-hidden={copyState !== 'manual'}
+      class={['secret-status', { 'md-visually-hidden': copyState !== 'manual' }]}
       role="status"
       data-testid="token-secret-status"
     >
@@ -504,7 +503,7 @@
       <fieldset class="presets" data-testid="token-presets">
         <legend class="label">{m.tokens_preset()}</legend>
         {#each choices as option (option.value)}
-          <label class="preset" class:chosen={choice === option.value}>
+          <label class={['preset', { chosen: choice === option.value }]}>
             <input
               type="radio"
               name="token-preset"

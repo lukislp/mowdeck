@@ -234,8 +234,7 @@
       {@const last = lastRuns[schedule.id]}
       {@const mow = mowSummary(schedule)}
       <li
-        class="row"
-        class:off={!schedule.enabled}
+        class={['row', { off: !schedule.enabled }]}
         data-testid="schedule-row"
         data-id={schedule.id}
       >

@@ -74,7 +74,7 @@
     <p class="line"><span class="quiet">{m.rain_unavailable()}</span></p>
   {:else}
     <p class="line">
-      <span class="value" class:wet={now.raining} data-testid="rain-now">
+      <span class={['value', { wet: now.raining }]} data-testid="rain-now">
         {#if now.raining}
           {m.rain_now()}
           {#if now.mm !== null}<span class="mono">
@@ -104,7 +104,7 @@
         nowLabel={m.rain_now_tick()}
       />
     {/if}
-    <p class="lawn" class:wet data-testid="rain-wet" data-wet={wet}>
+    <p class={['lawn', { wet }]} data-testid="rain-wet" data-wet={wet}>
       {#if wet && wetUntil}
         {m.rain_wet({ time: time(wetUntil) })}
       {:else}

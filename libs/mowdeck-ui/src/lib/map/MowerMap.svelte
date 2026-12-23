@@ -1098,10 +1098,10 @@
 <svelte:window {onkeydown} />
 
 <div
-  class="md-map"
-  class:is-geo={mode === 'geo'}
-  class:is-selectable={selectable}
-  class:is-tapping={!!onmaptap}
+  class={[
+    'md-map',
+    { 'is-geo': mode === 'geo', 'is-selectable': selectable, 'is-tapping': !!onmaptap },
+  ]}
   data-testid={testid}
   data-mode={mode}
   data-ready={L !== null && generation > 0}
@@ -1153,8 +1153,7 @@
 
   {#if path && pathPieces.length && labels.path}
     <ul
-      class="legend legend--path"
-      class:legend--below={showRtk || (rtkTint && showRoute)}
+      class={['legend', 'legend--path', { 'legend--below': showRtk || (rtkTint && showRoute) }]}
       data-testid="mow-path-legend"
     >
       <li class="legend-title">
