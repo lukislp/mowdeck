@@ -36,7 +36,7 @@
     "leaflet": "1.9.4"
   },
   "devDependencies": {
-    "@sveltejs/vite-plugin-svelte": "7.3.3",
+    "@sveltejs/vite-plugin-svelte": "7.4.0",
     "@testing-library/dom": "10.4.2",
     "@testing-library/jest-dom": "8.0.0",
     "@testing-library/svelte": "5.4.2",
@@ -45,9 +45,9 @@
     "@vitest/coverage-v8": "5.1.2",
     "jsdom": "31.3.0",
     "svelte": "5.63.0",
-    "svelte-check": "4.8.1",
+    "svelte-check": "4.8.2",
     "typescript": "6.0.3",
-    "vite": "8.4.4",
+    "vite": "8.4.5",
     "vitest": "5.1.2"
   }
 }
