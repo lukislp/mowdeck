@@ -71,8 +71,8 @@ importers:
         specifier: 9.2.0
         version: 9.2.0(@capacitor/core@9.2.0)
       '@capacitor/app':
-        specifier: 9.0.2
-        version: 9.0.2(@capacitor/core@9.2.0)
+        specifier: 9.0.3
+        version: 9.0.3(@capacitor/core@9.2.0)
       '@capacitor/core':
         specifier: 9.2.0
         version: 9.2.0
@@ -83,11 +83,11 @@ importers:
         specifier: 9.0.1
         version: 9.0.1(@capacitor/core@9.2.0)
       '@capacitor/push-notifications':
-        specifier: 9.0.2
-        version: 9.0.2(@capacitor/core@9.2.0)
+        specifier: 9.0.3
+        version: 9.0.3(@capacitor/core@9.2.0)
       '@capacitor/splash-screen':
-        specifier: 9.0.2
-        version: 9.0.2(@capacitor/core@9.2.0)
+        specifier: 9.0.3
+        version: 9.0.3(@capacitor/core@9.2.0)
       '@capawesome/capacitor-badge':
         specifier: 8.0.4
         version: 8.0.4(patch_hash=4e4bf864f0e4d68fbd2d0632e3e01ff070a54e52bb87c0dce3999f26ca6b5f75)(@capacitor/core@9.2.0)
@@ -435,8 +435,8 @@ packages:
     peerDependencies:
       '@capacitor/core': ^9.2.0
 
-  '@capacitor/app@9.0.2':
-    resolution: {integrity: sha512-uTlqFQC+bEBcTyH04CuxlObCEpM4vckKTsydJmt7jZViKv/+j1unhqIRI85EPB7DBnEDq+mfJBKksvdEEfJMqA==}
+  '@capacitor/app@9.0.3':
+    resolution: {integrity: sha512-Ln9rf8k3gjJFNeSy7jReeytLGnZFM6OGvnl5Vh2UMV6o9pg/8ypHz6/yO5Mo6gfFpAZNhpgT5V+d0YthzJLW8w==}
     peerDependencies:
       '@capacitor/core': '>=9.0.0'
 
@@ -458,13 +458,13 @@ packages:
     peerDependencies:
       '@capacitor/core': '>=9.0.0'
 
-  '@capacitor/push-notifications@9.0.2':
-    resolution: {integrity: sha512-OIQ84EOjeUSX8ioPu9cZ8X6sh2+phWrQ6oFt6U4/+VbhZwfvz5F+eZBol5hd6++P2P3/2N4iqwPNpGrA73X7XA==}
+  '@capacitor/push-notifications@9.0.3':
+    resolution: {integrity: sha512-ekG9QkIi4nigyMdmUGbmJWe4s7ANuupI2+RLnDd8qT5bM5mteB/Y31kAb9+Nj51BlU5mBbAn4hIVrcNTQ5vgXw==}
     peerDependencies:
       '@capacitor/core': '>=9.0.0'
 
-  '@capacitor/splash-screen@9.0.2':
-    resolution: {integrity: sha512-QqgT53tX5Pi1GcdDdvjUAX5bV3sn5+ULZh+F53VIpYvc+vh804zkcgoGYHHFxfv/dicXe+mYZ/YX3r1ZKaFwTA==}
+  '@capacitor/splash-screen@9.0.3':
+    resolution: {integrity: sha512-eqi3QjHHFw1DWLmKQyr2V6pMJRI/9sZlsUdTPKBiABs+my9NX9NmpsVkwLy/RKag2Opnd6Ztm2PCnCWytHJMZw==}
     peerDependencies:
       '@capacitor/core': '>=9.0.0'
 
@@ -4073,7 +4073,7 @@ snapshots:
     dependencies:
       '@capacitor/core': 9.2.0
 
-  '@capacitor/app@9.0.2(@capacitor/core@9.2.0)':
+  '@capacitor/app@9.0.3(@capacitor/core@9.2.0)':
     dependencies:
       '@capacitor/core': 9.2.0
 
@@ -4113,11 +4113,11 @@ snapshots:
     dependencies:
       '@capacitor/core': 9.2.0
 
-  '@capacitor/push-notifications@9.0.2(@capacitor/core@9.2.0)':
+  '@capacitor/push-notifications@9.0.3(@capacitor/core@9.2.0)':
     dependencies:
       '@capacitor/core': 9.2.0
 
-  '@capacitor/splash-screen@9.0.2(@capacitor/core@9.2.0)':
+  '@capacitor/splash-screen@9.0.3(@capacitor/core@9.2.0)':
     dependencies:
       '@capacitor/core': 9.2.0
 

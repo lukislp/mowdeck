@@ -15,12 +15,12 @@
   },
   "dependencies": {
     "@capacitor/android": "9.2.0",
-    "@capacitor/app": "9.0.2",
+    "@capacitor/app": "9.0.3",
     "@capacitor/core": "9.2.0",
     "@capacitor/ios": "9.2.0",
     "@capacitor/local-notifications": "9.0.1",
-    "@capacitor/push-notifications": "9.0.2",
-    "@capacitor/splash-screen": "9.0.2",
+    "@capacitor/push-notifications": "9.0.3",
+    "@capacitor/splash-screen": "9.0.3",
     "@capawesome/capacitor-badge": "8.0.4",
     "@mowdeck/ui": "workspace:*"
   },
