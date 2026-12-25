@@ -28,7 +28,7 @@ dependencies = [
 esphome = [
   "aioesphomeapi==45.0.3",
   "bleak-esphome==3.7.5",
-  "habluetooth==7.3.0",
+  "habluetooth==10.0.1",
   "bluetooth-adapters==2.4.0",
 ]
 
