@@ -68,29 +68,29 @@ importers:
   apps/mobile:
     dependencies:
       '@capacitor/android':
-        specifier: 9.2.0
-        version: 9.2.0(@capacitor/core@9.2.0)
+        specifier: 9.2.1
+        version: 9.2.1(@capacitor/core@9.2.1)
       '@capacitor/app':
         specifier: 9.0.3
-        version: 9.0.3(@capacitor/core@9.2.0)
+        version: 9.0.3(@capacitor/core@9.2.1)
       '@capacitor/core':
-        specifier: 9.2.0
-        version: 9.2.0
+        specifier: 9.2.1
+        version: 9.2.1
       '@capacitor/ios':
-        specifier: 9.2.0
-        version: 9.2.0(@capacitor/core@9.2.0)
+        specifier: 9.2.1
+        version: 9.2.1(@capacitor/core@9.2.1)
       '@capacitor/local-notifications':
         specifier: 9.0.1
-        version: 9.0.1(@capacitor/core@9.2.0)
+        version: 9.0.1(@capacitor/core@9.2.1)
       '@capacitor/push-notifications':
         specifier: 9.0.3
-        version: 9.0.3(@capacitor/core@9.2.0)
+        version: 9.0.3(@capacitor/core@9.2.1)
       '@capacitor/splash-screen':
         specifier: 9.0.3
-        version: 9.0.3(@capacitor/core@9.2.0)
+        version: 9.0.3(@capacitor/core@9.2.1)
       '@capawesome/capacitor-badge':
         specifier: 8.0.4
-        version: 8.0.4(patch_hash=4e4bf864f0e4d68fbd2d0632e3e01ff070a54e52bb87c0dce3999f26ca6b5f75)(@capacitor/core@9.2.0)
+        version: 8.0.4(patch_hash=4e4bf864f0e4d68fbd2d0632e3e01ff070a54e52bb87c0dce3999f26ca6b5f75)(@capacitor/core@9.2.1)
       '@mowdeck/ui':
         specifier: workspace:*
         version: link:../../libs/mowdeck-ui
@@ -430,8 +430,8 @@ packages:
   '@cacheable/utils@2.5.0':
     resolution: {integrity: sha512-buipgOVDkkPXNR5+xBpDw7Zk2n1EvU7qBJCNUcL7rhQ//kfpOXPAvQ511Os0vpLYJ1pZnvudNytkQt2hst3wqA==}
 
-  '@capacitor/android@9.2.0':
-    resolution: {integrity: sha512-vhBUIK8FPp2fMJdCUMoaEKw6Rc775360Jvyn8rUaY8HlB+sEdToPu1WHThWjivF4Xne7MkQigsMoQU+cZD+53w==}
+  '@capacitor/android@9.2.1':
+    resolution: {integrity: sha512-6U/jg0N04i8FUIYlUOOp6020K4jQm5d57Vv+cq45bdNlMtQ9EbtXBJ2Jt3N+FKMnujU85z1zvo5OReLCApoXmQ==}
     peerDependencies:
       '@capacitor/core': ^9.2.0
 
@@ -445,11 +445,11 @@ packages:
     engines: {node: '>=24.0.0'}
     hasBin: true
 
-  '@capacitor/core@9.2.0':
-    resolution: {integrity: sha512-9vQsUqeDrHHhfZPcqbgcg2X/0QEy3rzIlt6UxL2ozgSnET3ELJBDxJedMl9bHyfeCrOnEmdYBLDyuGPgEVUiWA==}
+  '@capacitor/core@9.2.1':
+    resolution: {integrity: sha512-yckk7ImcP0zO3Ic9bK1SMx32YN8l86Hkfd69a5jBYtwPjfjjsEWrk37vukJLw/15jrUyKkbSvEZ5IHxbXPO8+w==}
 
-  '@capacitor/ios@9.2.0':
-    resolution: {integrity: sha512-sX3RhBCYgggdPcHUkj/hmR23u47spBHZBOCUWDVKtJiFtLMvFye4aOBqx9rraeRcobfzn35Sr98QobsHA1aHqw==}
+  '@capacitor/ios@9.2.1':
+    resolution: {integrity: sha512-+BuxY5Q/N85J4MRp94SoUx8F9hjwgWWMLatb+x4Bk9ElEAOGTqsYrWTj8NI8nX5MzAYAbBK66+c4Hhce7p7pGg==}
     peerDependencies:
       '@capacitor/core': ^9.2.0
 
@@ -4059,13 +4059,13 @@ snapshots:
       hashery: 1.5.1
       keyv: 5.6.0
 
-  '@capacitor/android@9.2.0(@capacitor/core@9.2.0)':
+  '@capacitor/android@9.2.1(@capacitor/core@9.2.1)':
     dependencies:
-      '@capacitor/core': 9.2.0
+      '@capacitor/core': 9.2.1
 
-  '@capacitor/app@9.0.3(@capacitor/core@9.2.0)':
+  '@capacitor/app@9.0.3(@capacitor/core@9.2.1)':
     dependencies:
-      '@capacitor/core': 9.2.0
+      '@capacitor/core': 9.2.1
 
   '@capacitor/cli@9.2.1':
     dependencies:
@@ -4091,29 +4091,29 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@capacitor/core@9.2.0':
+  '@capacitor/core@9.2.1':
     dependencies:
       tslib: 2.9.1
 
-  '@capacitor/ios@9.2.0(@capacitor/core@9.2.0)':
+  '@capacitor/ios@9.2.1(@capacitor/core@9.2.1)':
     dependencies:
-      '@capacitor/core': 9.2.0
+      '@capacitor/core': 9.2.1
 
-  '@capacitor/local-notifications@9.0.1(@capacitor/core@9.2.0)':
+  '@capacitor/local-notifications@9.0.1(@capacitor/core@9.2.1)':
     dependencies:
-      '@capacitor/core': 9.2.0
+      '@capacitor/core': 9.2.1
 
-  '@capacitor/push-notifications@9.0.3(@capacitor/core@9.2.0)':
+  '@capacitor/push-notifications@9.0.3(@capacitor/core@9.2.1)':
     dependencies:
-      '@capacitor/core': 9.2.0
+      '@capacitor/core': 9.2.1
 
-  '@capacitor/splash-screen@9.0.3(@capacitor/core@9.2.0)':
+  '@capacitor/splash-screen@9.0.3(@capacitor/core@9.2.1)':
     dependencies:
-      '@capacitor/core': 9.2.0
+      '@capacitor/core': 9.2.1
 
-  '@capawesome/capacitor-badge@8.0.4(patch_hash=4e4bf864f0e4d68fbd2d0632e3e01ff070a54e52bb87c0dce3999f26ca6b5f75)(@capacitor/core@9.2.0)':
+  '@capawesome/capacitor-badge@8.0.4(patch_hash=4e4bf864f0e4d68fbd2d0632e3e01ff070a54e52bb87c0dce3999f26ca6b5f75)(@capacitor/core@9.2.1)':
     dependencies:
-      '@capacitor/core': 9.2.0
+      '@capacitor/core': 9.2.1
 
   '@codemirror/autocomplete@6.20.4':
     dependencies:
