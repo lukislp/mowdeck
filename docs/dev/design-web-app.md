@@ -596,10 +596,10 @@ Follows `prefers-color-scheme` by default, with a manual override (System, Light
 
 | Role | Font | Size / line height | Weight | Notes |
 | --- | --- | --- | --- | --- |
-| UI text | IBM Plex Sans (variable, `@fontsource-variable/ibm-plex-sans` 5.3.0) | 16/24 body, 14/20 secondary | 400, 500 | good German glyphs, engineered character without looking generic |
+| UI text | IBM Plex Sans (variable, `@fontsource-variable/ibm-plex-sans` 6.0.0) | 16/24 body, 14/20 secondary | 400, 500 | good German glyphs, engineered character without looking generic |
 | Labels | IBM Plex Sans | 12/16, `text-transform: uppercase`, `letter-spacing: 0.06em` | 600 | section and readout labels |
 | Titles | IBM Plex Sans | 20/28 page title, 24/32 desktop | 600 | no display sizes beyond 32 |
-| Readouts | IBM Plex Mono (`@fontsource/ibm-plex-mono` 5.3.0) | 28/32 primary (battery, blade height), 20/24 secondary, 14/20 inline | 500 | `font-variant-numeric: tabular-nums slashed-zero` |
+| Readouts | IBM Plex Mono (`@fontsource/ibm-plex-mono` 6.0.0) | 28/32 primary (battery, blade height), 20/24 secondary, 14/20 inline | 500 | `font-variant-numeric: tabular-nums slashed-zero` |
 | Units | IBM Plex Mono | 0.6 of the value size | 400 | `48 mm`, `0.40 m/s`, `87 %` |
 | Code, ids | IBM Plex Mono | 13/20 | 400 | correlation ids, firmware |
 
