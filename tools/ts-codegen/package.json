@@ -12,7 +12,7 @@
     "test": "node gen.mjs --check"
   },
   "devDependencies": {
-    "json-schema-to-typescript": "16.0.0",
+    "json-schema-to-typescript": "17.0.2",
     "openapi-typescript": "7.13.0",
     "typescript": "5.9.3"
   }
