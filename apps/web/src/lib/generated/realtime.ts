@@ -3,21 +3,28 @@
 
 /**
  * Parses (and documents) one server message: ``RealtimeServerMessage.model_validate_json``.
- * 
- * This interface was referenced by `RealtimeProtocol`'s JSON-Schema
- * via the `definition` "RealtimeServerMessage".
  */
-export type RealtimeServerMessage = (ReadyMessage | SubscribedMessage | UnsubscribedMessage | StateMessage | CommandResultMessage | RevokedMessage | ErrorMessage1 | PongMessage | DriveStartedMessage | DriveFrameAckMessage | DriveEndedMessage | NotificationMessage | VisionProposalMessage)
+export type RealtimeServerMessage =
+  | ReadyMessage
+  | SubscribedMessage
+  | UnsubscribedMessage
+  | StateMessage
+  | CommandResultMessage
+  | RevokedMessage
+  | ErrorMessage1
+  | PongMessage
+  | DriveStartedMessage
+  | DriveFrameAckMessage
+  | DriveEndedMessage
+  | NotificationMessage
+  | VisionProposalMessage
 export type ConnectionId = string
 export type AccountId = string
-export type DisplayName = (string | null)
+export type DisplayName = string | null
 /**
  * What kind of subject a principal is.
- * 
- * This interface was referenced by `RealtimeProtocol`'s JSON-Schema
- * via the `definition` "PrincipalKind".
  */
-export type PrincipalKind = ("user" | "subuser" | "api_token" | "service")
+export type PrincipalKind = "user" | "subuser" | "api_token" | "service"
 export type Subject = string
 export type ServerTime = string
 /**
@@ -27,106 +34,111 @@ export type TokenExpiresAt = string
 export type Type = "ready"
 export type Denied = string[]
 export type MowerIds = string[]
-export type RequestId = (string | null)
+export type RequestId = string | null
 export type Type1 = "subscribed"
 export type MowerIds1 = string[]
-export type RequestId1 = (string | null)
+export type RequestId1 = string | null
 export type Type2 = "unsubscribed"
 export type MowerId = string
 export type AccountId1 = string
 /**
  * What the mower is doing right now.
- * 
- * This interface was referenced by `RealtimeProtocol`'s JSON-Schema
- * via the `definition` "MowerActivity".
  */
-export type MowerActivity = ("idle" | "mowing" | "paused" | "returning" | "docked" | "charging" | "error" | "offline" | "updating" | "unknown")
+export type MowerActivity =
+  | "idle"
+  | "mowing"
+  | "paused"
+  | "returning"
+  | "docked"
+  | "charging"
+  | "error"
+  | "offline"
+  | "updating"
+  | "unknown"
 /**
  * Fleet's id of the base station (from the registration).
  */
-export type BaseStationId = (string | null)
+export type BaseStationId = string | null
 /**
- * How the corrections reach the mower now; `network` means the mower does not use its base station at the moment.
+ * How the RTK corrections reach the mower.
  */
-export type RtkCorrectionLink = ("lora" | "internet" | "network" | "unknown")
+export type RtkCorrectionLink = "lora" | "internet" | "network" | "unknown"
 /**
  * When the details (`satellites`, `rtk_status`, `wifi_dbm`) were last reported; null when never.
  */
-export type DetailsAt = (string | null)
+export type DetailsAt = string | null
 /**
  * The base station's firmware, as reported.
  */
-export type Firmware = (string | null)
+export type Firmware = string | null
 /**
  * The newest version the vendor offers for this mower; null when none or unknown.
  */
-export type Available = (string | null)
+export type Available = string | null
 /**
  * When the vendor was last asked; null when never.
  */
-export type CheckedAt = (string | null)
+export type CheckedAt = string | null
 /**
  * Why the last update failed, if known.
  */
-export type FailureReason = (string | null)
+export type FailureReason = string | null
 /**
  * The version running on the mower.
  */
-export type Installed = (string | null)
+export type Installed = string | null
 /**
  * Percent done while `installing`, if reported.
  */
-export type Progress = (number | null)
+export type Progress = number | null
 /**
  * Release notes of `available`, if given.
  */
-export type ReleaseNotes = (string | null)
-export type UpdateState = ("idle" | "available" | "installing" | "failed" | "unknown")
+export type ReleaseNotes = string | null
+export type UpdateState = "idle" | "available" | "installing" | "failed" | "unknown"
 /**
  * Whether the mower receives the base station: over LoRa the radio link the mower reports, over the internet whether corrections arrive; null when the mower does not say (or uses network RTK).
  */
-export type LinkUp = (boolean | null)
+export type LinkUp = boolean | null
 /**
  * The LoRa channel of the pairing, if reported.
  */
-export type LoraChannel = (number | null)
+export type LoraChannel = number | null
 /**
  * The mower reports that the base station was moved since the map was recorded (positions may be shifted); null when not reported.
  */
-export type Moved = (boolean | null)
+export type Moved = boolean | null
 export type Lat = number
 export type Lon = number
 /**
- * The base station's own position solution.
+ * The satellite position solution as the receiver reports it (finer than
+ * :class:`~mowdeck_contracts.v1.RtkFixStatus`, which folds ``single`` into ``none``).
  */
-export type GnssSolution = ("none" | "single" | "float" | "fixed" | "unknown")
+export type GnssSolution = "none" | "single" | "float" | "fixed" | "unknown"
 /**
  * Satellites the base station's receiver uses.
  */
-export type Satellites = (number | null)
+export type Satellites = number | null
 /**
  * The base station's Wi-Fi signal in dBm; null when not reported.
  */
-export type WifiDbm = (number | null)
+export type WifiDbm = number | null
 export type BatteryPercent = number
-export type BladeHeightMm = (number | null)
+export type BladeHeightMm = number | null
 export type Charging = boolean
 /**
  * With connection `cloud`: the cloud provider (ADR 0066) of the mower's linked account, so consumers pick the vendor's error lexicon (ADR 0067) when several providers share the kind. Set by the Device-Gateway, never by an adapter; null for other kinds and in states from before the field.
  */
-export type CloudProvider = (string | null)
+export type CloudProvider = string | null
 /**
  * False in the state the Device-Gateway publishes right after its connection to the mower ended: the last known values, with `heartbeat_at` the last time the link was alive. Set by the gateway, never by an adapter.
  */
 export type Connected = boolean
 /**
  * How the Device-Gateway is connected to the mower.
- * 
- * This interface was referenced by `RealtimeProtocol`'s JSON-Schema
- * via the `definition` "ConnectionKind".
  */
-export type ConnectionKind = ("ble_bridge" | "wifi" | "cloud" | "simulated")
-export type Reason = (string | null)
+export type ConnectionKind = "ble_bridge" | "wifi" | "cloud" | "simulated"
+export type Reason = string | null
 export type CalibratedAt = string
 /**
  * `linear` below which the mower stands.
@@ -135,7 +147,7 @@ export type DeadZone = number
 /**
  * The vendor's manual-driving speed setting during the calibration (`MowerState.drive_speed_mps`); null when the connection has none.
  */
-export type DriveSpeedSetting = (number | null)
+export type DriveSpeedSetting = number | null
 /**
  * Ground speed at `linear = 1`.
  */
@@ -161,23 +173,23 @@ export type Command = number
  */
 export type DistanceM = number
 export type DurationS = number
-export type Kind = ("forward" | "turn")
+export type Kind = "forward" | "turn"
 /**
  * Ground speed in m/s (forward) or yaw rate in degrees per second, left positive (turn); null when too few reports arrived.
  */
-export type Measured = (number | null)
+export type Measured = number | null
 /**
  * Why the step is not `measured`.
  */
-export type Note = (string | null)
+export type Note = string | null
 /**
  * `measured` (used by the fit), `skipped` (not driven), `invalid` (too few reports in the steady window), `inconsistent` (the opposite turn disagrees) or `outlier` (breaks the growth with the stick); the last three are left out of the fit.
  */
-export type Outcome = ("measured" | "skipped" | "invalid" | "inconsistent" | "outlier")
+export type Outcome = "measured" | "skipped" | "invalid" | "inconsistent" | "outlier"
 /**
  * Mean time between those reports.
  */
-export type ReportIntervalS = (number | null)
+export type ReportIntervalS = number | null
 /**
  * Position reports during the step.
  */
@@ -193,21 +205,21 @@ export type TurnedDeg = number
 /**
  * Length of the steady window the value was measured over (the step without its settling time at the start).
  */
-export type WindowS = (number | null)
+export type WindowS = number | null
 /**
  * @maxItems 32
  */
 export type Steps = DriveCalibrationStep[]
 export type RunId = string
-export type StartedAt = (string | null)
-export type State = ("preparing" | "measuring" | "stopping" | "done" | "aborted" | "failed")
+export type StartedAt = string | null
+export type State = "preparing" | "measuring" | "stopping" | "done" | "aborted" | "failed"
 /**
  * The step being driven (0-based).
  */
 export type StepIndex = number
 /**
  * The steps measured so far.
- * 
+ *
  * @maxItems 32
  */
 export type Steps1 = DriveCalibrationStep[]
@@ -219,64 +231,71 @@ export type DriveRecoverable = boolean
 /**
  * The vendor's speed setting for manual driving (`MowerCapabilities.drive_speed_setting`); null when the connection has none or has not read it yet.
  */
-export type DriveSpeedMps = (number | null)
+export type DriveSpeedMps = number | null
 /**
  * What kind of fault ``MowerState.error_code`` names, manufacturer neutral.
- * 
+ *
  * The same words classify the entries of an error lexicon (ADR 0067), so rules such as the
  * theft alarm can match a category instead of vendor codes.
- * 
- * This interface was referenced by `RealtimeProtocol`'s JSON-Schema
- * via the `definition` "MowerErrorCategory".
  */
-export type MowerErrorCategory = ("trapped" | "obstacle" | "outside" | "wheel_slip" | "lift_tilt" | "collision" | "battery" | "blade_motor" | "rain" | "positioning" | "communication" | "docking" | "firmware" | "other")
-export type ErrorCode = (string | null)
-export type ErrorMessage = (string | null)
-export type Firmware1 = (string | null)
+export type MowerErrorCategory =
+  | "trapped"
+  | "obstacle"
+  | "outside"
+  | "wheel_slip"
+  | "lift_tilt"
+  | "collision"
+  | "battery"
+  | "blade_motor"
+  | "rain"
+  | "positioning"
+  | "communication"
+  | "docking"
+  | "firmware"
+  | "other"
+export type ErrorCode = string | null
+export type ErrorMessage = string | null
+export type Firmware1 = string | null
 /**
  * Age of the last RTK correction data in seconds; null without corrections.
  */
-export type CorrectionAgeS = (number | null)
-/**
- * The position solution of the receiver.
- */
-export type GnssSolution1 = ("none" | "single" | "float" | "fixed" | "unknown")
+export type CorrectionAgeS = number | null
 /**
  * Satellites the receiver uses.
  */
-export type Satellites1 = (number | null)
+export type Satellites1 = number | null
 /**
  * When the Device-Gateway last knew its connection to the mower alive (UTC). The gateway sets it on every publish, never an adapter: it advances with each heartbeat while `observed_at` stays the time of the mower's last report. Clients judge online and offline by it (ADR 0040); null in states from before the field, then `observed_at` stands in.
  */
-export type HeartbeatAt = (string | null)
+export type HeartbeatAt = string | null
 /**
  * The map area (`MowerMap.areas[].id`) the mower works in now; null when it is not one of the mower's map areas or not reported.
  */
-export type AreaId = (string | null)
+export type AreaId = string | null
 /**
  * Seconds the job has run so far.
  */
-export type ElapsedS = (number | null)
+export type ElapsedS = number | null
 /**
  * Area mowed in this job so far, in square metres.
  */
-export type MowedM2 = (number | null)
+export type MowedM2 = number | null
 /**
  * Share of the job done, 0 to 100.
  */
-export type ProgressPercent = (number | null)
+export type ProgressPercent = number | null
 /**
  * Seconds the mower estimates the job still needs.
  */
-export type RemainingS = (number | null)
+export type RemainingS = number | null
 /**
  * Whether the mower's light (the camera's headlamp) is on, as the mower reports it; null when not reported (no light, or no answer yet).
  */
-export type LightOn = (boolean | null)
+export type LightOn = boolean | null
 /**
  * When the bridge firmware was compiled, as ESPHome reports it (free text).
  */
-export type CompiledAt = (string | null)
+export type CompiledAt = string | null
 /**
  * The link is open right now.
  */
@@ -284,7 +303,7 @@ export type Connected1 = boolean
 /**
  * Firmware version of the bridge (the ESPHome release it runs).
  */
-export type EsphomeVersion = (string | null)
+export type EsphomeVersion = string | null
 /**
  * The bridge firmware is older than what MowDeck expects; see `outdated_reason`.
  */
@@ -292,19 +311,19 @@ export type Outdated = boolean
 /**
  * Why the firmware counts as outdated, e.g. `esphome_version`, `project_version` or `no_project`; null when up to date.
  */
-export type OutdatedReason = (string | null)
+export type OutdatedReason = string | null
 /**
  * Version of the MowDeck bridge template the firmware was built from; null when the firmware carries no `esphome.project`.
  */
-export type ProjectVersion = (string | null)
+export type ProjectVersion = string | null
 /**
  * Signal strength of the mower at the bridge in dBm, if the bridge reports it.
  */
-export type Rssi = (number | null)
+export type Rssi = number | null
 /**
  * When the link was opened (or lost), if known.
  */
-export type Since = (string | null)
+export type Since = string | null
 export type MowerId1 = string
 /**
  * When the device reported this state (UTC).
@@ -313,11 +332,11 @@ export type ObservedAt = string
 /**
  * Altitude in metres, if known.
  */
-export type Alt = (number | null)
+export type Alt = number | null
 /**
  * Heading in degrees, 0 = north, clockwise.
  */
-export type Heading = (number | null)
+export type Heading = number | null
 /**
  * Latitude in degrees.
  */
@@ -327,32 +346,35 @@ export type Lat1 = number
  */
 export type Lon1 = number
 /**
- * Where `position` comes from; `unknown` whenever `position` is null.
+ * Where :attr:`MowerState.position` comes from, so consumers can judge it.
+ *
+ * ``rtk`` is the mower's own positioning with an RTK fix (fixed or float), ``gnss`` the same
+ * positioning without an RTK fix (single point, metres of scatter), ``dock`` the known pose of
+ * the charging station while the mower stands in it (the adapter reports the dock instead of
+ * the scattering raw position), ``unknown`` when there is no position or its quality is not
+ * known.
  */
-export type PositionSource = ("rtk" | "gnss" | "dock" | "unknown")
+export type PositionSource = "rtk" | "gnss" | "dock" | "unknown"
 /**
  * The mower's own rain sensor reports rain right now; null when the connection does not report the sensor (ADR 0046).
  */
-export type RainDetected = (boolean | null)
+export type RainDetected = boolean | null
 /**
  * Quality of the RTK position fix.
  */
-export type RtkFixStatus = ("none" | "float" | "fixed" | "unknown")
+export type RtkFixStatus = "none" | "float" | "fixed" | "unknown"
 /**
  * Where RTK correction data comes from.
  */
-export type RtkSource = ("base_station" | "network" | "unknown")
+export type RtkSource = "base_station" | "network" | "unknown"
 /**
  * With `blocked`: what stops the mower as a lower-case key, e.g. `rain`, `lifted`, `low_battery`, `outside_task_area`, `non_working_hours`, `rtk_not_ready`; the adapter's documentation lists its keys. Null with `ok`.
  */
-export type Detail = (string | null)
+export type Detail = string | null
 /**
  * Outcome of the mower's start self-check.
- * 
- * This interface was referenced by `RealtimeProtocol`'s JSON-Schema
- * via the `definition` "SelfCheckResult".
  */
-export type SelfCheckResult = ("ok" | "blocked")
+export type SelfCheckResult = "ok" | "blocked"
 /**
  * End, `HH:MM` (24-hour clock).
  */
@@ -364,20 +386,17 @@ export type Start = string
 /**
  * Mobile network (LTE) signal in dBm; null when not reported.
  */
-export type MobileDbm = (number | null)
+export type MobileDbm = number | null
 /**
  * How the mower itself reaches the internet (its own uplink, not MowDeck's connection to
  * it, which is ``MowerState.connection``).
- * 
- * This interface was referenced by `RealtimeProtocol`'s JSON-Schema
- * via the `definition` "NetworkKind".
  */
-export type NetworkKind = ("wifi" | "mobile" | "ble" | "none")
+export type NetworkKind = "wifi" | "mobile" | "ble" | "none"
 /**
  * Wi-Fi signal in dBm; null when not reported.
  */
-export type WifiDbm1 = (number | null)
-export type SpeedMps = (number | null)
+export type WifiDbm1 = number | null
+export type SpeedMps = number | null
 /**
  * Points reached so far.
  */
@@ -394,27 +413,35 @@ export type ProgressPercent1 = number
 /**
  * Why the run ended early or paused, if so.
  */
-export type Reason1 = (string | null)
+export type Reason1 = string | null
 export type RunId1 = string
 /**
  * The segment being driven (0-based).
  */
 export type SegmentIndex = number
 export type SegmentsTotal = number
-export type State1 = ("preparing" | "undocking" | "waiting_rtk" | "transit" | "spot_mowing" | "paused_rtk" | "returning" | "stopping" | "done" | "aborted" | "failed")
+export type State1 =
+  | "preparing"
+  | "undocking"
+  | "waiting_rtk"
+  | "transit"
+  | "spot_mowing"
+  | "paused_rtk"
+  | "returning"
+  | "stopping"
+  | "done"
+  | "aborted"
+  | "failed"
 /**
  * How a spot run turns at the end of a lane (ADR 0043).
- * 
+ *
  * ``in_place``: the mower rotates on the spot (fast, but an all-wheel-drive mower scuffs the
  * turf). ``arc``: a forward U-turn with a radius of at least half the lane spacing, or a bulb
  * turn over the neighbouring lane when the spacing is narrower than the turning radius.
  * ``multi_point``: a three-point turn (forward arc, reverse arc with the blades off, forward
  * arc); needs a drive link that can reverse (``MowerCapabilities.drive_reverse``).
- * 
- * This interface was referenced by `RealtimeProtocol`'s JSON-Schema
- * via the `definition` "TurnStyle".
  */
-export type TurnStyle = ("in_place" | "arc" | "multi_point")
+export type TurnStyle = "in_place" | "arc" | "multi_point"
 export type Type3 = "state"
 export type MowerId2 = string
 export type At = string
@@ -422,37 +449,37 @@ export type CommandId = string
 /**
  * Correlation id of the command, if known.
  */
-export type CorrelationId = (string | null)
+export type CorrelationId = string | null
 export type MowerId3 = string
-export type Reason2 = (string | null)
+export type Reason2 = string | null
 /**
  * Outcome of a command.
- * 
- * This interface was referenced by `RealtimeProtocol`'s JSON-Schema
- * via the `definition` "CommandStatus".
  */
-export type CommandStatus = ("accepted" | "rejected" | "executed" | "expired" | "failed")
+export type CommandStatus = "accepted" | "rejected" | "executed" | "expired" | "failed"
 export type Type4 = "command_result"
 export type MowerIds2 = string[]
 /**
  * Why subscriptions ended without an ``unsubscribe``.
- * 
- * This interface was referenced by `RealtimeProtocol`'s JSON-Schema
- * via the `definition` "RevokeReason".
  */
 export type RevokeReason = "access_revoked"
 export type Type5 = "revoked"
 /**
  * Codes of ``error`` messages.
- * 
- * This interface was referenced by `RealtimeProtocol`'s JSON-Schema
- * via the `definition` "RealtimeErrorCode".
  */
-export type RealtimeErrorCode = ("invalid_message" | "unauthorized" | "limit_exceeded" | "internal" | "drive_not_allowed" | "drive_unsupported" | "drive_busy" | "drive_unavailable" | "drive_not_active")
+export type RealtimeErrorCode =
+  | "invalid_message"
+  | "unauthorized"
+  | "limit_exceeded"
+  | "internal"
+  | "drive_not_allowed"
+  | "drive_unsupported"
+  | "drive_busy"
+  | "drive_unavailable"
+  | "drive_not_active"
 export type Message = string
-export type RequestId2 = (string | null)
+export type RequestId2 = string | null
 export type Type6 = "error"
-export type RequestId3 = (string | null)
+export type RequestId3 = string | null
 export type Type7 = "pong"
 /**
  * Frames may switch the blades on.
@@ -469,7 +496,7 @@ export type MaxRateHz = number
  */
 export type MaxSeconds = number
 export type MowerId4 = string
-export type RequestId4 = (string | null)
+export type RequestId4 = string | null
 export type SessionId = string
 /**
  * Dead-man timeout of every frame in milliseconds.
@@ -479,72 +506,89 @@ export type Type8 = "drive_started"
 export type Seq = number
 export type SessionId1 = string
 export type Type9 = "drive_frame_ack"
-export type Detail1 = (string | null)
+export type Detail1 = string | null
 export type MowerId5 = string
 /**
  * Why a drive session ended.
- * 
- * This interface was referenced by `RealtimeProtocol`'s JSON-Schema
- * via the `definition` "DriveEndReason".
  */
-export type DriveEndReason = ("client_stop" | "socket_closed" | "revoked" | "token_expired" | "max_duration" | "mower_refused" | "mower_busy" | "replaced" | "expired" | "completed" | "aborted")
+export type DriveEndReason =
+  | "client_stop"
+  | "socket_closed"
+  | "revoked"
+  | "token_expired"
+  | "max_duration"
+  | "mower_refused"
+  | "mower_busy"
+  | "replaced"
+  | "expired"
+  | "completed"
+  | "aborted"
 export type SessionId2 = string
 export type Type10 = "drive_ended"
 export type Acked = boolean
-export type AckedAt = (string | null)
+export type AckedAt = string | null
 export type Body = string
 export type CreatedAt = string
 export type Id = string
 /**
  * What a notification is about.
- * 
- * This interface was referenced by `RealtimeProtocol`'s JSON-Schema
- * via the `definition` "NotificationKind".
  */
-export type NotificationKind = ("mowing_finished" | "mower_stuck" | "battery_low" | "mower_offline" | "mower_online" | "job_started" | "mower_lifted" | "mower_left_dock_unexpectedly" | "geofence_exit" | "blade_maintenance" | "vision_proposal" | "vision_auto_proposal" | "firmware_update_available" | "firmware_update_finished" | "firmware_update_failed" | "tracking_started" | "tracking_moved" | "tracking_stale" | "tracking_ended" | "security_new_login" | "test")
-export type MowerId6 = (string | null)
+export type NotificationKind =
+  | "mowing_finished"
+  | "mower_stuck"
+  | "battery_low"
+  | "mower_offline"
+  | "mower_online"
+  | "job_started"
+  | "mower_lifted"
+  | "mower_left_dock_unexpectedly"
+  | "geofence_exit"
+  | "blade_maintenance"
+  | "vision_proposal"
+  | "vision_auto_proposal"
+  | "firmware_update_available"
+  | "firmware_update_finished"
+  | "firmware_update_failed"
+  | "tracking_started"
+  | "tracking_moved"
+  | "tracking_stale"
+  | "tracking_ended"
+  | "security_new_login"
+  | "test"
+export type MowerId6 = string | null
 export type OccurredAt = string
 export type Read = boolean
-export type ReadAt = (string | null)
+export type ReadAt = string | null
 /**
  * Whose notification a ``notification`` message carries.
- * 
- * This interface was referenced by `RealtimeProtocol`'s JSON-Schema
- * via the `definition` "NotificationScope".
  */
-export type NotificationScope = ("user" | "account")
+export type NotificationScope = "user" | "account"
 /**
  * How urgent a notification is; channels map it to TTL, urgency or priority.
- * 
- * This interface was referenced by `RealtimeProtocol`'s JSON-Schema
- * via the `definition` "NotificationSeverity".
  */
-export type NotificationSeverity = ("info" | "warning" | "critical")
+export type NotificationSeverity = "info" | "warning" | "critical"
 export type Title = string
-export type Url = (string | null)
+export type Url = string | null
 export type Type11 = "notification"
 /**
  * What happened to a proposal.
- * 
- * This interface was referenced by `RealtimeProtocol`'s JSON-Schema
- * via the `definition` "VisionProposalEvent".
  */
-export type VisionProposalEvent = ("created" | "updated")
+export type VisionProposalEvent = "created" | "updated"
 export type MowerId7 = string
 /**
  * The default option, what an approval without a choice runs (after an approval: what runs): `drive`, `return_to_dock`, or `resume` (optional drive steps, then the paused job continues); null before the analysis decided one.
  */
-export type Action = (("drive" | "return_to_dock" | "resume") | null)
+export type Action = "drive" | "return_to_dock" | "resume" | null
 /**
  * The model's low-confidence recommendation next to the fallback `action`; the choice is made in MowDeck.
  */
-export type AlternativeAction = (("drive" | "return_to_dock" | "resume") | null)
-export type Confidence = (number | null)
-export type ErrorCode1 = (string | null)
+export type AlternativeAction = "drive" | "return_to_dock" | "resume" | null
+export type Confidence = number | null
+export type ErrorCode1 = string | null
 /**
  * Approval deadline while `proposed`; null otherwise.
  */
-export type ExpiresAt = (string | null)
+export type ExpiresAt = string | null
 /**
  * `action` is the rule based return to dock fallback.
  */
@@ -563,66 +607,72 @@ export type MowerId8 = string
 /**
  * Why an analysis got no camera photo from the mower (the most likely cause, judged from
  * the mower's state at the time and the gateway's answer).
- * 
- * This interface was referenced by `RealtimeProtocol`'s JSON-Schema
- * via the `definition` "VisionPhotoProblem".
  */
-export type VisionPhotoProblem = ("weak_wifi" | "weak_mobile" | "offline" | "no_frame")
+export type VisionPhotoProblem = "weak_wifi" | "weak_mobile" | "offline" | "no_frame"
 export type Round = number
-export type SignalDbm = (number | null)
-export type Situation = (string | null)
+export type SignalDbm = number | null
+export type Situation = string | null
 /**
  * Lifecycle of an AI assist proposal (one round).
- * 
- * This interface was referenced by `RealtimeProtocol`'s JSON-Schema
- * via the `definition` "VisionProposalState".
  */
-export type VisionProposalState = ("analysing" | "proposed" | "rejected_by_ai" | "failed" | "rejected" | "expired" | "executing" | "verifying" | "recovered" | "not_recovered" | "aborted")
+export type VisionProposalState =
+  | "analysing"
+  | "proposed"
+  | "rejected_by_ai"
+  | "failed"
+  | "rejected"
+  | "expired"
+  | "executing"
+  | "verifying"
+  | "recovered"
+  | "not_recovered"
+  | "aborted"
 export type Steps2 = number
 /**
  * What AI assist is asked to do.
- * 
- * This interface was referenced by `RealtimeProtocol`'s JSON-Schema
- * via the `definition` "VisionTask".
  */
-export type VisionTask = ("recover" | "find_dock")
+export type VisionTask = "recover" | "find_dock"
 /**
  * Who started an analysis.
  */
-export type VisionTrigger = ("manual" | "error")
+export type VisionTrigger = "manual" | "error"
 export type UpdatedAt = string
 export type Type12 = "vision_proposal"
 /**
  * Parses (and documents) one client message: ``RealtimeClientMessage.model_validate_json``.
- * 
- * This interface was referenced by `RealtimeProtocol`'s JSON-Schema
- * via the `definition` "RealtimeClientMessage".
  */
-export type RealtimeClientMessage = (AuthMessage | SubscribeMessage | UnsubscribeMessage | PingMessage | DriveStartMessage | DriveFrameMessage | DriveStopMessage)
+export type RealtimeClientMessage =
+  | AuthMessage
+  | SubscribeMessage
+  | UnsubscribeMessage
+  | PingMessage
+  | DriveStartMessage
+  | DriveFrameMessage
+  | DriveStopMessage
 export type Token = string
 export type Type13 = "auth"
 /**
  * @minItems 1
  * @maxItems 1000
  */
-export type MowerIds3 = [string, ...(string)[]]
-export type RequestId5 = (string | null)
+export type MowerIds3 = [string, ...string[]]
+export type RequestId5 = string | null
 export type Type14 = "subscribe"
 /**
  * @minItems 1
  * @maxItems 1000
  */
-export type MowerIds4 = [string, ...(string)[]]
-export type RequestId6 = (string | null)
+export type MowerIds4 = [string, ...string[]]
+export type RequestId6 = string | null
 export type Type15 = "unsubscribe"
-export type RequestId7 = (string | null)
+export type RequestId7 = string | null
 export type Type16 = "ping"
 /**
  * Allow frames with `blade_on` in this session (the mower must support it).
  */
 export type BladeOnAllowed1 = boolean
 export type MowerId9 = string
-export type RequestId8 = (string | null)
+export type RequestId8 = string | null
 export type Type17 = "drive_start"
 /**
  * Turn left (+) / right (-), normalised.
@@ -636,716 +686,556 @@ export type Linear = number
 /**
  * Echoed in `drive_frame_ack` when the frame went out.
  */
-export type Seq1 = (number | null)
+export type Seq1 = number | null
 export type SessionId3 = string
 export type Type18 = "drive_frame"
-export type RequestId9 = (string | null)
+export type RequestId9 = string | null
 export type SessionId4 = string
 export type Type19 = "drive_stop"
-/**
- * The satellite position solution as the receiver reports it (finer than
- * :class:`~mowdeck_contracts.v1.RtkFixStatus`, which folds ``single`` into ``none``).
- * 
- * This interface was referenced by `RealtimeProtocol`'s JSON-Schema
- * via the `definition` "GnssSolution".
- */
-export type GnssSolution2 = ("none" | "single" | "float" | "fixed" | "unknown")
-/**
- * Where :attr:`MowerState.position` comes from, so consumers can judge it.
- * 
- * ``rtk`` is the mower's own positioning with an RTK fix (fixed or float), ``gnss`` the same
- * positioning without an RTK fix (single point, metres of scatter), ``dock`` the known pose of
- * the charging station while the mower stands in it (the adapter reports the dock instead of
- * the scattering raw position), ``unknown`` when there is no position or its quality is not
- * known.
- * 
- * This interface was referenced by `RealtimeProtocol`'s JSON-Schema
- * via the `definition` "PositionSource".
- */
-export type PositionSource1 = ("rtk" | "gnss" | "dock" | "unknown")
-/**
- * How the RTK corrections reach the mower.
- * 
- * This interface was referenced by `RealtimeProtocol`'s JSON-Schema
- * via the `definition` "RtkCorrectionLink".
- */
-export type RtkCorrectionLink1 = ("lora" | "internet" | "network" | "unknown")
-/**
- * Quality of the RTK position fix.
- * 
- * This interface was referenced by `RealtimeProtocol`'s JSON-Schema
- * via the `definition` "RtkFixStatus".
- */
-export type RtkFixStatus1 = ("none" | "float" | "fixed" | "unknown")
-/**
- * Where RTK correction data comes from.
- * 
- * This interface was referenced by `RealtimeProtocol`'s JSON-Schema
- * via the `definition` "RtkSource".
- */
-export type RtkSource1 = ("base_station" | "network" | "unknown")
-/**
- * Who started an analysis.
- * 
- * This interface was referenced by `RealtimeProtocol`'s JSON-Schema
- * via the `definition` "VisionTrigger".
- */
-export type VisionTrigger1 = ("manual" | "error")
 
 export interface RealtimeProtocol {
-server?: RealtimeServerMessage
-client?: RealtimeClientMessage
+  server?: RealtimeServerMessage;
+  client?: RealtimeClientMessage;
 }
 /**
  * The token was accepted; sent after every ``auth``.
- * 
- * This interface was referenced by `RealtimeProtocol`'s JSON-Schema
- * via the `definition` "ReadyMessage".
  */
 export interface ReadyMessage {
-connection_id: ConnectionId
-principal: PrincipalSummary
-server_time: ServerTime
-token_expires_at: TokenExpiresAt
-type: Type
+  connection_id: ConnectionId;
+  principal: PrincipalSummary;
+  server_time: ServerTime;
+  token_expires_at: TokenExpiresAt;
+  type: Type;
 }
 /**
  * Who the connection acts for (from the verified token).
- * 
- * This interface was referenced by `RealtimeProtocol`'s JSON-Schema
- * via the `definition` "PrincipalSummary".
  */
 export interface PrincipalSummary {
-account_id: AccountId
-display_name?: DisplayName
-kind: PrincipalKind
-subject: Subject
+  account_id: AccountId;
+  display_name?: DisplayName;
+  kind: PrincipalKind;
+  subject: Subject;
 }
 /**
  * Answer to ``subscribe``: ``mower_ids`` are subscribed, ``denied`` are not.
- * 
+ *
  * A denied id is either unknown or not visible to the caller; both look the same.
- * 
- * This interface was referenced by `RealtimeProtocol`'s JSON-Schema
- * via the `definition` "SubscribedMessage".
  */
 export interface SubscribedMessage {
-denied?: Denied
-mower_ids?: MowerIds
-request_id?: RequestId
-type: Type1
+  denied?: Denied;
+  mower_ids?: MowerIds;
+  request_id?: RequestId;
+  type: Type1;
 }
 /**
  * Answer to ``unsubscribe``.
- * 
- * This interface was referenced by `RealtimeProtocol`'s JSON-Schema
- * via the `definition` "UnsubscribedMessage".
  */
 export interface UnsubscribedMessage {
-mower_ids?: MowerIds1
-request_id?: RequestId1
-type: Type2
+  mower_ids?: MowerIds1;
+  request_id?: RequestId1;
+  type: Type2;
 }
 /**
  * The newest state of a subscribed mower (older unsent states are replaced).
- * 
- * This interface was referenced by `RealtimeProtocol`'s JSON-Schema
- * via the `definition` "StateMessage".
  */
 export interface StateMessage {
-mower_id: MowerId
-state: MowerState
-type: Type3
+  mower_id: MowerId;
+  state: MowerState;
+  type: Type3;
 }
 /**
  * A telemetry snapshot of one mower, published on ``telemetry.mower.<id>``.
- * 
+ *
  * Two times: ``observed_at`` is when the mower reported the values, ``heartbeat_at`` when the
  * gateway's link to it was last alive. A docked mower reports rarely, so old values do not mean
  * an offline mower (ADR 0040).
- * 
- * This interface was referenced by `RealtimeProtocol`'s JSON-Schema
- * via the `definition` "MowerState".
  */
 export interface MowerState {
-account_id: AccountId1
-activity: MowerActivity
-/**
- * The RTK base station the mower is linked to in Fleet, as the mower's connection sees it (correction link, satellites, position, firmware; ADR 0047); null for a mower without a linked base station.
- */
-base_station?: (BaseStationState | null)
-battery_percent: BatteryPercent
-blade_height_mm?: BladeHeightMm
-charging?: Charging
-cloud_provider?: CloudProvider
-connected?: Connected
-connection: ConnectionKind
-/**
- * The drive calibration MowDeck runs on this mower (`DriveCalibrate`, ADR 0042), with its final state and result kept until the next one; null when there never was one.
- */
-drive_calibration?: (DriveCalibrationStatus | null)
-drive_recoverable?: DriveRecoverable
-drive_speed_mps?: DriveSpeedMps
-/**
- * With activity `error`: the manufacturer-neutral kind of the fault; null otherwise or when the connection cannot tell.
- */
-error_category?: (MowerErrorCategory | null)
-error_code?: ErrorCode
-error_message?: ErrorMessage
-firmware?: Firmware1
-/**
- * Installed and available firmware and the update state; null when the adapter has not checked (or cannot check) the vendor.
- */
-firmware_info?: (FirmwareInfo | null)
-/**
- * Satellite positioning details (satellites, RTK correction age, solution); null when the connection does not report them.
- */
-gnss?: (GnssStatus | null)
-heartbeat_at?: HeartbeatAt
-/**
- * The mowing job the mower runs (progress, current area, elapsed and remaining seconds, mowed square metres); null when none runs or the connection does not report it.
- */
-job?: (JobProgress | null)
-light_on?: LightOn
-links?: Links
-mower_id: MowerId1
-observed_at: ObservedAt
-position?: (GeoPosition | null)
-position_source?: PositionSource
-rain_detected?: RainDetected
-raw?: Raw
-rtk_fix?: RtkFixStatus
-rtk_source?: RtkSource
-/**
- * The mower's start self-check (`ok` or `blocked` with the reason); null when the connection does not report it.
- */
-self_check?: (SelfCheck | null)
-settings?: Settings
-/**
- * The mower's own Wi-Fi and mobile signal in dBm and its uplink; null when the connection does not report them.
- */
-signal?: (SignalStatus | null)
-speed_mps?: SpeedMps
-/**
- * The spot run MowDeck drives on this mower right now (`SpotMow`), with its final state kept until the next run; null when there never was one.
- */
-spot_run?: (SpotRunStatus | null)
-/**
- * How the mower turns at lane ends in its own jobs, as its connection reports the vendor setting (read only; ADR 0043). A spot run without its own `turn_style` uses it; null when the connection does not report one.
- */
-turn_style?: (TurnStyle | null)
+  account_id: AccountId1;
+  activity: MowerActivity;
+  /**
+   * The RTK base station the mower is linked to in Fleet, as the mower's connection sees it (correction link, satellites, position, firmware; ADR 0047); null for a mower without a linked base station.
+   */
+  base_station?: BaseStationState | null;
+  battery_percent: BatteryPercent;
+  blade_height_mm?: BladeHeightMm;
+  charging?: Charging;
+  cloud_provider?: CloudProvider;
+  connected?: Connected;
+  connection: ConnectionKind;
+  /**
+   * The drive calibration MowDeck runs on this mower (`DriveCalibrate`, ADR 0042), with its final state and result kept until the next one; null when there never was one.
+   */
+  drive_calibration?: DriveCalibrationStatus | null;
+  drive_recoverable?: DriveRecoverable;
+  drive_speed_mps?: DriveSpeedMps;
+  /**
+   * With activity `error`: the manufacturer-neutral kind of the fault; null otherwise or when the connection cannot tell.
+   */
+  error_category?: MowerErrorCategory | null;
+  error_code?: ErrorCode;
+  error_message?: ErrorMessage;
+  firmware?: Firmware1;
+  /**
+   * Installed and available firmware and the update state; null when the adapter has not checked (or cannot check) the vendor.
+   */
+  firmware_info?: FirmwareInfo | null;
+  /**
+   * Satellite positioning details (satellites, RTK correction age, solution); null when the connection does not report them.
+   */
+  gnss?: GnssStatus | null;
+  heartbeat_at?: HeartbeatAt;
+  /**
+   * The mowing job the mower runs (progress, current area, elapsed and remaining seconds, mowed square metres); null when none runs or the connection does not report it.
+   */
+  job?: JobProgress | null;
+  light_on?: LightOn;
+  links?: Links;
+  mower_id: MowerId1;
+  observed_at: ObservedAt;
+  position?: GeoPosition | null;
+  /**
+   * Where `position` comes from; `unknown` whenever `position` is null.
+   */
+  position_source?: PositionSource;
+  rain_detected?: RainDetected;
+  raw?: Raw;
+  rtk_fix?: RtkFixStatus;
+  rtk_source?: RtkSource;
+  /**
+   * The mower's start self-check (`ok` or `blocked` with the reason); null when the connection does not report it.
+   */
+  self_check?: SelfCheck | null;
+  settings?: Settings;
+  /**
+   * The mower's own Wi-Fi and mobile signal in dBm and its uplink; null when the connection does not report them.
+   */
+  signal?: SignalStatus | null;
+  speed_mps?: SpeedMps;
+  /**
+   * The spot run MowDeck drives on this mower right now (`SpotMow`), with its final state kept until the next run; null when there never was one.
+   */
+  spot_run?: SpotRunStatus | null;
+  /**
+   * How the mower turns at lane ends in its own jobs, as its connection reports the vendor setting (read only; ADR 0043). A spot run without its own `turn_style` uses it; null when the connection does not report one.
+   */
+  turn_style?: TurnStyle | null;
 }
 /**
  * The RTK base station of a mower as its connection sees it (``MowerState.base_station``).
- * 
+ *
  * Null on the mower state when the mower is linked to no base station in Fleet.
- * 
- * This interface was referenced by `RealtimeProtocol`'s JSON-Schema
- * via the `definition` "BaseStationState".
  */
 export interface BaseStationState {
-base_station_id?: BaseStationId
-correction_link?: RtkCorrectionLink
-details_at?: DetailsAt
-firmware?: Firmware
-/**
- * Installed and offered firmware of the base station from the vendor's firmware service, and the update state; null before a check.
- */
-firmware_info?: (FirmwareInfo | null)
-link_up?: LinkUp
-lora_channel?: LoraChannel
-moved?: Moved
-/**
- * Where the base station stands; null while not reported.
- */
-position?: (BaseStationPosition | null)
-rtk_status?: GnssSolution
-satellites?: Satellites
-wifi_dbm?: WifiDbm
+  base_station_id?: BaseStationId;
+  /**
+   * How the corrections reach the mower now; `network` means the mower does not use its base station at the moment.
+   */
+  correction_link?: RtkCorrectionLink;
+  details_at?: DetailsAt;
+  firmware?: Firmware;
+  /**
+   * Installed and offered firmware of the base station from the vendor's firmware service, and the update state; null before a check.
+   */
+  firmware_info?: FirmwareInfo | null;
+  link_up?: LinkUp;
+  lora_channel?: LoraChannel;
+  moved?: Moved;
+  /**
+   * Where the base station stands; null while not reported.
+   */
+  position?: BaseStationPosition | null;
+  /**
+   * The base station's own position solution.
+   */
+  rtk_status?: GnssSolution;
+  satellites?: Satellites;
+  wifi_dbm?: WifiDbm;
 }
 /**
  * The firmware state of a mower (``MowerState.firmware_info``).
- * 
- * This interface was referenced by `RealtimeProtocol`'s JSON-Schema
- * via the `definition` "FirmwareInfo".
  */
 export interface FirmwareInfo {
-available?: Available
-checked_at?: CheckedAt
-failure_reason?: FailureReason
-installed?: Installed
-progress?: Progress
-release_notes?: ReleaseNotes
-update_state?: UpdateState
+  available?: Available;
+  checked_at?: CheckedAt;
+  failure_reason?: FailureReason;
+  installed?: Installed;
+  progress?: Progress;
+  release_notes?: ReleaseNotes;
+  update_state?: UpdateState;
 }
 /**
  * Where the base station stands (WGS84 degrees), as the mower knows it.
- * 
- * This interface was referenced by `RealtimeProtocol`'s JSON-Schema
- * via the `definition` "BaseStationPosition".
  */
 export interface BaseStationPosition {
-lat: Lat
-lon: Lon
+  lat: Lat;
+  lon: Lon;
 }
 /**
  * Progress of the drive calibration on this mower (``MowerState.drive_calibration``).
- * 
- * This interface was referenced by `RealtimeProtocol`'s JSON-Schema
- * via the `definition` "DriveCalibrationStatus".
  */
 export interface DriveCalibrationStatus {
-reason?: Reason
-/**
- * The fit, once the calibration is `done`.
- */
-result?: (DriveCalibrationResult | null)
-run_id: RunId
-started_at?: StartedAt
-state: State
-step_index?: StepIndex
-steps?: Steps1
-steps_total?: StepsTotal
+  reason?: Reason;
+  /**
+   * The fit, once the calibration is `done`.
+   */
+  result?: DriveCalibrationResult | null;
+  run_id: RunId;
+  started_at?: StartedAt;
+  state: State;
+  step_index?: StepIndex;
+  steps?: Steps1;
+  steps_total?: StepsTotal;
 }
 /**
  * What a calibration measured and fitted.
- * 
- * This interface was referenced by `RealtimeProtocol`'s JSON-Schema
- * via the `definition` "DriveCalibrationResult".
  */
 export interface DriveCalibrationResult {
-calibration: DriveCalibration
-forward_m?: ForwardM
-steps?: Steps
+  calibration: DriveCalibration;
+  forward_m?: ForwardM;
+  steps?: Steps;
 }
 /**
  * The fitted drive behaviour of one mower, as stored in the drive link's options.
- * 
- * This interface was referenced by `RealtimeProtocol`'s JSON-Schema
- * via the `definition` "DriveCalibration".
  */
 export interface DriveCalibration {
-calibrated_at: CalibratedAt
-dead_zone?: DeadZone
-drive_speed_setting?: DriveSpeedSetting
-full_speed_mps: FullSpeedMps
-full_yaw_rate_dps: FullYawRateDps
-turn_dead_zone?: TurnDeadZone
+  calibrated_at: CalibratedAt;
+  dead_zone?: DeadZone;
+  drive_speed_setting?: DriveSpeedSetting;
+  full_speed_mps: FullSpeedMps;
+  full_yaw_rate_dps: FullYawRateDps;
+  turn_dead_zone?: TurnDeadZone;
 }
 /**
  * One measured step of a calibration.
- * 
- * This interface was referenced by `RealtimeProtocol`'s JSON-Schema
- * via the `definition` "DriveCalibrationStep".
  */
 export interface DriveCalibrationStep {
-command: Command
-distance_m?: DistanceM
-duration_s: DurationS
-kind: Kind
-measured?: Measured
-note?: Note
-outcome?: Outcome
-report_interval_s?: ReportIntervalS
-reports?: Reports
-skipped?: Skipped
-turned_deg?: TurnedDeg
-window_s?: WindowS
+  command: Command;
+  distance_m?: DistanceM;
+  duration_s: DurationS;
+  kind: Kind;
+  measured?: Measured;
+  note?: Note;
+  outcome?: Outcome;
+  report_interval_s?: ReportIntervalS;
+  reports?: Reports;
+  skipped?: Skipped;
+  turned_deg?: TurnedDeg;
+  window_s?: WindowS;
 }
 /**
  * The mower's satellite positioning (``MowerState.gnss``).
- * 
- * This interface was referenced by `RealtimeProtocol`'s JSON-Schema
- * via the `definition` "GnssStatus".
  */
 export interface GnssStatus {
-correction_age_s?: CorrectionAgeS
-rtk_status?: GnssSolution1
-satellites?: Satellites1
+  correction_age_s?: CorrectionAgeS;
+  /**
+   * The position solution of the receiver.
+   */
+  rtk_status?: GnssSolution;
+  satellites?: Satellites1;
 }
 /**
  * The mowing job the mower runs right now (``MowerState.job``).
- * 
+ *
  * Null on the state when no job runs or the connection reports none. Times have the
  * resolution the vendor reports (Mammotion: whole minutes, given here in seconds).
- * 
- * This interface was referenced by `RealtimeProtocol`'s JSON-Schema
- * via the `definition` "JobProgress".
  */
 export interface JobProgress {
-area_id?: AreaId
-elapsed_s?: ElapsedS
-mowed_m2?: MowedM2
-progress_percent?: ProgressPercent
-remaining_s?: RemainingS
+  area_id?: AreaId;
+  elapsed_s?: ElapsedS;
+  mowed_m2?: MowedM2;
+  progress_percent?: ProgressPercent;
+  remaining_s?: RemainingS;
 }
 /**
  * State of the mower's additional links by kind (e.g. `ble_bridge`); empty for a mower with only its primary connection.
  */
 export interface Links {
-[k: string]: LinkStatus | undefined
+  [k: string]: LinkStatus | undefined;
 }
 /**
  * The state of one additional link as the Device-Gateway reports it in ``MowerState.links``.
- * 
- * This interface was referenced by `RealtimeProtocol`'s JSON-Schema
- * via the `definition` "LinkStatus".
  */
 export interface LinkStatus {
-compiled_at?: CompiledAt
-connected?: Connected1
-esphome_version?: EsphomeVersion
-outdated?: Outdated
-outdated_reason?: OutdatedReason
-project_version?: ProjectVersion
-rssi?: Rssi
-since?: Since
+  compiled_at?: CompiledAt;
+  connected?: Connected1;
+  esphome_version?: EsphomeVersion;
+  outdated?: Outdated;
+  outdated_reason?: OutdatedReason;
+  project_version?: ProjectVersion;
+  rssi?: Rssi;
+  since?: Since;
 }
 /**
  * A WGS84 position.
- * 
- * This interface was referenced by `RealtimeProtocol`'s JSON-Schema
- * via the `definition` "GeoPosition".
  */
 export interface GeoPosition {
-alt?: Alt
-heading?: Heading
-lat: Lat1
-lon: Lon1
+  alt?: Alt;
+  heading?: Heading;
+  lat: Lat1;
+  lon: Lon1;
 }
 /**
  * Adapter specific extras. Consumers must not rely on its structure; the typed fields above replace the keys they cover.
  */
 export interface Raw {
-[k: string]: unknown | undefined
+  [k: string]: unknown | undefined;
 }
 /**
  * The mower's start self-check (``MowerState.self_check``).
- * 
- * This interface was referenced by `RealtimeProtocol`'s JSON-Schema
- * via the `definition` "SelfCheck".
  */
 export interface SelfCheck {
-detail?: Detail
-result: SelfCheckResult
+  detail?: Detail;
+  result: SelfCheckResult;
 }
 /**
  * Current values of the mower's own settings (ADR 0046) by key, as the mower reported them; a declared setting the mower has not reported yet is missing. Types, ranges and options: `MowerCapabilities.settings`.
  */
 export interface Settings {
-/**
- * This interface was referenced by `Settings`'s JSON-Schema definition
- * via the `patternProperty` "^[a-z][a-z0-9_]{0,47}$".
- */
-[k: string]: boolean | number | string | TimeWindow | null | undefined
+  /**
+   * This interface was referenced by `Settings`'s JSON-Schema definition
+   * via the `patternProperty` "^[a-z][a-z0-9_]{0,47}$".
+   */
+  [k: string]: boolean | number | string | TimeWindow | null | undefined;
 }
 /**
  * A daily window in the mower's local time, ``HH:MM`` on a 24-hour clock. ``end`` before
  * ``start`` crosses midnight (``22:00`` to ``06:00``).
- * 
- * This interface was referenced by `RealtimeProtocol`'s JSON-Schema
- * via the `definition` "TimeWindow".
  */
 export interface TimeWindow {
-end: End
-start: Start
+  end: End;
+  start: Start;
 }
 /**
  * The mower's own radio signal (``MowerState.signal``).
- * 
- * This interface was referenced by `RealtimeProtocol`'s JSON-Schema
- * via the `definition` "SignalStatus".
  */
 export interface SignalStatus {
-mobile_dbm?: MobileDbm
-/**
- * The uplink the mower uses now; null when not reported.
- */
-network?: (NetworkKind | null)
-wifi_dbm?: WifiDbm1
+  mobile_dbm?: MobileDbm;
+  /**
+   * The uplink the mower uses now; null when not reported.
+   */
+  network?: NetworkKind | null;
+  wifi_dbm?: WifiDbm1;
 }
 /**
  * Progress of the spot run MowDeck drives on this mower (``MowerState.spot_run``).
- * 
- * This interface was referenced by `RealtimeProtocol`'s JSON-Schema
- * via the `definition` "SpotRunStatus".
  */
 export interface SpotRunStatus {
-driven_points?: DrivenPoints
-dry_run?: DryRun
-planned_points?: PlannedPoints
-progress_percent?: ProgressPercent1
-reason?: Reason1
-run_id: RunId1
-segment_index?: SegmentIndex
-segments_total?: SegmentsTotal
-state: State1
+  driven_points?: DrivenPoints;
+  dry_run?: DryRun;
+  planned_points?: PlannedPoints;
+  progress_percent?: ProgressPercent1;
+  reason?: Reason1;
+  run_id: RunId1;
+  segment_index?: SegmentIndex;
+  segments_total?: SegmentsTotal;
+  state: State1;
 }
 /**
  * A command result of a subscribed mower.
- * 
- * This interface was referenced by `RealtimeProtocol`'s JSON-Schema
- * via the `definition` "CommandResultMessage".
  */
 export interface CommandResultMessage {
-mower_id: MowerId2
-result: CommandResult
-type: Type4
+  mower_id: MowerId2;
+  result: CommandResult;
+  type: Type4;
 }
 /**
  * The outcome of a command, published by the Device-Gateway.
- * 
- * This interface was referenced by `RealtimeProtocol`'s JSON-Schema
- * via the `definition` "CommandResult".
  */
 export interface CommandResult {
-at?: At
-command_id: CommandId
-correlation_id?: CorrelationId
-mower_id: MowerId3
-reason?: Reason2
-status: CommandStatus
+  at?: At;
+  command_id: CommandId;
+  correlation_id?: CorrelationId;
+  mower_id: MowerId3;
+  reason?: Reason2;
+  status: CommandStatus;
 }
 /**
  * The subscriptions of these mowers ended; no further updates follow for them.
- * 
- * This interface was referenced by `RealtimeProtocol`'s JSON-Schema
- * via the `definition` "RevokedMessage".
  */
 export interface RevokedMessage {
-mower_ids: MowerIds2
-reason: RevokeReason
-type: Type5
+  mower_ids: MowerIds2;
+  reason: RevokeReason;
+  type: Type5;
 }
 /**
  * A request failed.
- * 
- * This interface was referenced by `RealtimeProtocol`'s JSON-Schema
- * via the `definition` "ErrorMessage".
  */
 export interface ErrorMessage1 {
-code: RealtimeErrorCode
-message: Message
-request_id?: RequestId2
-type: Type6
+  code: RealtimeErrorCode;
+  message: Message;
+  request_id?: RequestId2;
+  type: Type6;
 }
 /**
  * Answer to ``ping``.
- * 
- * This interface was referenced by `RealtimeProtocol`'s JSON-Schema
- * via the `definition` "PongMessage".
  */
 export interface PongMessage {
-request_id?: RequestId3
-type: Type7
+  request_id?: RequestId3;
+  type: Type7;
 }
 /**
  * Answer to ``drive_start``: the session is open.
- * 
- * This interface was referenced by `RealtimeProtocol`'s JSON-Schema
- * via the `definition` "DriveStartedMessage".
  */
 export interface DriveStartedMessage {
-blade_on_allowed: BladeOnAllowed
-capabilities: DriveCapabilities
-max_rate_hz: MaxRateHz
-max_seconds: MaxSeconds
-mower_id: MowerId4
-request_id?: RequestId4
-session_id: SessionId
-ttl_ms: TtlMs
-type: Type8
+  blade_on_allowed: BladeOnAllowed;
+  capabilities: DriveCapabilities;
+  max_rate_hz: MaxRateHz;
+  max_seconds: MaxSeconds;
+  mower_id: MowerId4;
+  request_id?: RequestId4;
+  session_id: SessionId;
+  ttl_ms: TtlMs;
+  type: Type8;
 }
 /**
  * What the mower offers for manual driving.
- * 
- * This interface was referenced by `RealtimeProtocol`'s JSON-Schema
- * via the `definition` "DriveCapabilities".
  */
 export interface DriveCapabilities {
-manual_drive: ManualDrive
-manual_drive_blades: ManualDriveBlades
+  manual_drive: ManualDrive;
+  manual_drive_blades: ManualDriveBlades;
 }
 /**
  * A frame with ``seq`` was published to the mower (not yet executed).
- * 
- * This interface was referenced by `RealtimeProtocol`'s JSON-Schema
- * via the `definition` "DriveFrameAckMessage".
  */
 export interface DriveFrameAckMessage {
-seq: Seq
-session_id: SessionId1
-type: Type9
+  seq: Seq;
+  session_id: SessionId1;
+  type: Type9;
 }
 /**
  * A drive session ended; the mower stops (dead-man timer at the latest).
- * 
- * This interface was referenced by `RealtimeProtocol`'s JSON-Schema
- * via the `definition` "DriveEndedMessage".
  */
 export interface DriveEndedMessage {
-detail?: Detail1
-mower_id: MowerId5
-reason: DriveEndReason
-session_id: SessionId2
-type: Type10
+  detail?: Detail1;
+  mower_id: MowerId5;
+  reason: DriveEndReason;
+  session_id: SessionId2;
+  type: Type10;
 }
 /**
  * A new notification for the principal, without a subscription.
- * 
+ *
  * People get the items of their own inbox (``scope`` ``user``, after Notifications checked
  * their preferences and access). API tokens get the account's notifications (``scope``
  * ``account``) when the token holds ``notifications.view`` and may view the mower (``can_drive``
  * for the AI assist kinds); a notification about a mower needs a subscription to it.
- * 
- * This interface was referenced by `RealtimeProtocol`'s JSON-Schema
- * via the `definition` "NotificationMessage".
  */
 export interface NotificationMessage {
-notification: RealtimeNotification
-type: Type11
+  notification: RealtimeNotification;
+  type: Type11;
 }
 /**
  * A notification as the inbox API returns it (``InboxItemOut``), plus ``scope``.
- * 
- * This interface was referenced by `RealtimeProtocol`'s JSON-Schema
- * via the `definition` "RealtimeNotification".
  */
 export interface RealtimeNotification {
-acked?: Acked
-acked_at?: AckedAt
-body: Body
-created_at: CreatedAt
-id: Id
-kind: NotificationKind
-mower_id?: MowerId6
-occurred_at: OccurredAt
-read?: Read
-read_at?: ReadAt
-scope: NotificationScope
-severity: NotificationSeverity
-title: Title
-url?: Url
+  acked?: Acked;
+  acked_at?: AckedAt;
+  body: Body;
+  created_at: CreatedAt;
+  id: Id;
+  kind: NotificationKind;
+  mower_id?: MowerId6;
+  occurred_at: OccurredAt;
+  read?: Read;
+  read_at?: ReadAt;
+  scope: NotificationScope;
+  severity: NotificationSeverity;
+  title: Title;
+  url?: Url;
 }
 /**
  * An AI assist proposal of a subscribed mower was created or changed its state.
- * 
- * This interface was referenced by `RealtimeProtocol`'s JSON-Schema
- * via the `definition` "VisionProposalMessage".
  */
 export interface VisionProposalMessage {
-event: VisionProposalEvent
-mower_id: MowerId7
-proposal: VisionProposalSummary
-type: Type12
+  event: VisionProposalEvent;
+  mower_id: MowerId7;
+  proposal: VisionProposalSummary;
+  type: Type12;
 }
 /**
  * An AI assist proposal without images (details: ``GET /api/v1/vision/proposals/{id}``).
- * 
- * This interface was referenced by `RealtimeProtocol`'s JSON-Schema
- * via the `definition` "VisionProposalSummary".
  */
 export interface VisionProposalSummary {
-action?: Action
-alternative_action?: AlternativeAction
-confidence?: Confidence
-error_code?: ErrorCode1
-expires_at?: ExpiresAt
-fallback?: Fallback
-final: Final
-id: Id1
-link: Link
-low_confidence?: LowConfidence
-mower_id: MowerId8
-/**
- * The analysis got no camera photo, and why.
- */
-photo_problem?: (VisionPhotoProblem | null)
-round: Round
-signal_dbm?: SignalDbm
-situation?: Situation
-state: VisionProposalState
-steps?: Steps2
-task: VisionTask
-trigger?: VisionTrigger
-updated_at: UpdatedAt
+  action?: Action;
+  alternative_action?: AlternativeAction;
+  confidence?: Confidence;
+  error_code?: ErrorCode1;
+  expires_at?: ExpiresAt;
+  fallback?: Fallback;
+  final: Final;
+  id: Id1;
+  link: Link;
+  low_confidence?: LowConfidence;
+  mower_id: MowerId8;
+  /**
+   * The analysis got no camera photo, and why.
+   */
+  photo_problem?: VisionPhotoProblem | null;
+  round: Round;
+  signal_dbm?: SignalDbm;
+  situation?: Situation;
+  state: VisionProposalState;
+  steps?: Steps2;
+  task: VisionTask;
+  trigger?: VisionTrigger;
+  updated_at: UpdatedAt;
 }
 /**
  * The access token; the first message of every connection, later to refresh it.
- * 
- * This interface was referenced by `RealtimeProtocol`'s JSON-Schema
- * via the `definition` "AuthMessage".
  */
 export interface AuthMessage {
-token: Token
-type: Type13
+  token: Token;
+  type: Type13;
 }
 /**
  * Subscribe to mowers (each id is checked with ``can_view``).
- * 
- * This interface was referenced by `RealtimeProtocol`'s JSON-Schema
- * via the `definition` "SubscribeMessage".
  */
 export interface SubscribeMessage {
-mower_ids: MowerIds3
-request_id?: RequestId5
-type: Type14
+  mower_ids: MowerIds3;
+  request_id?: RequestId5;
+  type: Type14;
 }
 /**
  * Stop the updates of mowers.
- * 
- * This interface was referenced by `RealtimeProtocol`'s JSON-Schema
- * via the `definition` "UnsubscribeMessage".
  */
 export interface UnsubscribeMessage {
-mower_ids: MowerIds4
-request_id?: RequestId6
-type: Type15
+  mower_ids: MowerIds4;
+  request_id?: RequestId6;
+  type: Type15;
 }
 /**
  * Ask for a ``pong`` (browsers cannot see WebSocket protocol pings).
- * 
- * This interface was referenced by `RealtimeProtocol`'s JSON-Schema
- * via the `definition` "PingMessage".
  */
 export interface PingMessage {
-request_id?: RequestId7
-type: Type16
+  request_id?: RequestId7;
+  type: Type16;
 }
 /**
  * Open a manual drive session (``can_drive`` on the mower, at most one per mower).
- * 
- * This interface was referenced by `RealtimeProtocol`'s JSON-Schema
- * via the `definition` "DriveStartMessage".
  */
 export interface DriveStartMessage {
-blade_on_allowed?: BladeOnAllowed1
-mower_id: MowerId9
-request_id?: RequestId8
-type: Type17
+  blade_on_allowed?: BladeOnAllowed1;
+  mower_id: MowerId9;
+  request_id?: RequestId8;
+  type: Type17;
 }
 /**
  * One joystick sample; send about ten per second while the stick is held.
- * 
- * This interface was referenced by `RealtimeProtocol`'s JSON-Schema
- * via the `definition` "DriveFrameMessage".
  */
 export interface DriveFrameMessage {
-angular: Angular
-blade_on?: BladeOn
-linear: Linear
-seq?: Seq1
-session_id: SessionId3
-type: Type18
+  angular: Angular;
+  blade_on?: BladeOn;
+  linear: Linear;
+  seq?: Seq1;
+  session_id: SessionId3;
+  type: Type18;
 }
 /**
  * End a drive session; a zero frame is sent and the mower stops.
- * 
- * This interface was referenced by `RealtimeProtocol`'s JSON-Schema
- * via the `definition` "DriveStopMessage".
  */
 export interface DriveStopMessage {
-request_id?: RequestId9
-session_id: SessionId4
-type: Type19
+  request_id?: RequestId9;
+  session_id: SessionId4;
+  type: Type19;
 }
