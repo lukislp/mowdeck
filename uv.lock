@@ -519,7 +519,7 @@ requires-dist = [
 
 [[package]]
 name = "bleak"
-version = "3.0.2"
+version = "3.1.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "dbus-fast", marker = "sys_platform == 'linux'" },
@@ -536,9 +536,9 @@ dependencies = [
     { name = "winrt-windows-foundation-collections", marker = "sys_platform == 'win32'" },
     { name = "winrt-windows-storage-streams", marker = "sys_platform == 'win32'" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/16/df/05a3f80ca8e3f7f5b0dba68a9e618147c909ccdba1468f07487dc8d72a9d/bleak-3.0.2.tar.gz", hash = "sha256:c2229cb8238d5876b4bd05c74bf7a1aea1f88da39d2e51ac9dfd5cc319d5265f", size = 125293, upload-time = "2026-05-02T23:01:04.066Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/20/88/b06eabb07b6fea66af0adf3000e1e1edf48e0fd39b731b8de27a093f4f04/bleak-3.1.0.tar.gz", hash = "sha256:e37fd30c4691c908d31c8b92ca55b92a22ab924a77c35579822c859042992145", size = 152966, upload-time = "2026-11-07T23:19:25.185Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/26/54/05aceb9cd80073805b3ed8522e3196e8cb22f70e741873fa51406c31f4e7/bleak-3.0.2-py3-none-any.whl", hash = "sha256:39092feb9e83f1df5ad2f88e837723c7211c982ce9e9cda6235104bc2ebe0d0d", size = 146490, upload-time = "2026-05-02T23:01:02.592Z" },
+    { url = "https://files.pythonhosted.org/packages/4d/f4/25642dbebe4d7aff3b36f95eae40c46a31f40b0f30f8c87b057456534ae3/bleak-3.1.0-py3-none-any.whl", hash = "sha256:3cb08e03039f6e477c276252540416b287d4e3de63a86732780ff93a2f6e73ef", size = 176301, upload-time = "2026-11-07T23:19:23.953Z" },
 ]
 
 [[package]]
@@ -587,7 +587,7 @@ wheels = [
 
 [[package]]
 name = "bluetooth-auto-recovery"
-version = "1.6.4"
+version = "1.7.2"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "bluetooth-adapters" },
@@ -595,9 +595,9 @@ dependencies = [
     { name = "pyric" },
     { name = "usb-devices" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/08/4e/14070e4e938069ef96fd1bfb949ea257ce7d807920f43b945bebde46c458/bluetooth_auto_recovery-1.6.4.tar.gz", hash = "sha256:c69a9f3b5e00239ab005d808aa5e7afa3c36a82f86e9531b6c7682bde1bc3ecc", size = 14827, upload-time = "2026-05-25T02:37:03.076Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/48/9c/fa52e7bc161f7888eb1edbedb951e0a3c35853308b4ec8d1ddac85f98682/bluetooth_auto_recovery-1.7.2.tar.gz", hash = "sha256:0f889894d72a9df8ee9a9397b5b501021fc8276526b5eed9c4f37b245c1e8846", size = 17995, upload-time = "2026-12-13T23:01:06.388Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/fd/89/0dc9270c3c8640ea74fb35eef20e00c5fbdf929b4aeb6797cfa3e2f29750/bluetooth_auto_recovery-1.6.4-py3-none-any.whl", hash = "sha256:39485c41e17a2d4887c1fbf04b4e2fd37f0f3c7898db388753e026ca3addf055", size = 13471, upload-time = "2026-05-25T02:37:01.788Z" },
+    { url = "https://files.pythonhosted.org/packages/58/7c/9c3bdf257072c73f82c31e8b92bc8b47137d8174d55179bac1b2ca37a273/bluetooth_auto_recovery-1.7.2-py3-none-any.whl", hash = "sha256:f9ee4b4f9fe81dc852cee76e5db3c1c119475ec66ced6ee107c687a974f41ab0", size = 16721, upload-time = "2026-12-13T23:01:05.147Z" },
 ]
 
 [[package]]
@@ -651,11 +651,11 @@ wheels = [
 
 [[package]]
 name = "btsocket"
-version = "0.3.0"
+version = "0.3.1"
 source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/b2/b1/0ae262ecf936f5d2472ff7387087ca674e3b88d8c76b3e0e55fbc0c6e956/btsocket-0.3.0.tar.gz", hash = "sha256:7ea495de0ff883f0d9f8eea59c72ca7fed492994df668fe476b84d814a147a0d", size = 19563, upload-time = "2024-06-10T07:05:27.426Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/18/05/5a03db25cbe375d17ec3960c8214858c4bd945f44548721ec46fb1ef03cd/btsocket-0.3.1.tar.gz", hash = "sha256:d2ef2c24eea2488136162aa2935f2e421dd4b65dcb2d22fc34c46a2ad445a5c2", size = 21012, upload-time = "2026-12-14T15:31:58.228Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/67/2b/9bf3481131a24cb29350d69469448349362f6102bed9ae4a0a5bb228d731/btsocket-0.3.0-py2.py3-none-any.whl", hash = "sha256:949821c1b580a88e73804ad610f5173d6ae258e7b4e389da4f94d614344f1a9c", size = 14807, upload-time = "2024-06-10T07:05:26.381Z" },
+    { url = "https://files.pythonhosted.org/packages/fd/96/b1a81219c26e49cddabbdfa0935baf8bb7447838a25346e7406d15b332c5/btsocket-0.3.1-py2.py3-none-any.whl", hash = "sha256:77d51729e5f40eb063321df55cc6d67faaa98ce511f28cf96d49a7df4637ed2b", size = 15232, upload-time = "2026-12-14T15:31:57.288Z" },
 ]
 
 [[package]]
@@ -1254,7 +1254,7 @@ wheels = [
 
 [[package]]
 name = "habluetooth"
-version = "7.3.0"
+version = "10.0.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "async-interrupt" },
@@ -1266,17 +1266,17 @@ dependencies = [
     { name = "btsocket" },
     { name = "dbus-fast", marker = "sys_platform == 'linux'" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/e6/41/d6cae543859ccd69a9e458b59726ed1cdbe62d56539755e4316cd5240ef1/habluetooth-7.3.0.tar.gz", hash = "sha256:1d2c48373654fa9f196c7e371e4b2ff433b6e513acc92cb825d2cec854015260", size = 132845, upload-time = "2026-12-10T02:07:48.801Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/18/d2/5968515bfd980ec0f3c5a9788a33451e3eea4fad141fca2dcbf54ed6e1b3/habluetooth-10.0.1.tar.gz", hash = "sha256:6beee1200c8846612eddc974e4e3301eccdc72a978f1a4bd50612e6509c94717", size = 143711, upload-time = "2026-12-21T01:07:39.174Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/e8/7c/06a4a7d20b4d70979a5a03dbdffca06d2c330bcda79908b65145886a4161/habluetooth-7.3.0-cp313-cp313-macosx_11_0_arm64.whl", hash = "sha256:ccdd08f8ddd237bd20a1403e7f641596a22921fb04efd4c449535bf2037c38b1", size = 1051880, upload-time = "2026-12-10T02:31:12.601Z" },
-    { url = "https://files.pythonhosted.org/packages/ee/af/db7973bd538f22491b512486fe8ef257415e3f751ede6b504de7e0225c55/habluetooth-7.3.0-cp313-cp313-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:eaf4d083cfb480a5c219f9ca8660edde4967fda17f17ad4cfce9d2697e43a968", size = 1185038, upload-time = "2026-12-10T02:31:14.217Z" },
-    { url = "https://files.pythonhosted.org/packages/ce/92/43904924630e74d5cc2b75a89f60391db1afb8fa120c61f8ae0104be9e59/habluetooth-7.3.0-cp313-cp313-manylinux2014_armv7l.manylinux_2_17_armv7l.manylinux_2_31_armv7l.whl", hash = "sha256:481f11633b14f8ba7759d77d8ea60789cbd7c8759cfd9ba7378cb8670aa35dff", size = 1172073, upload-time = "2026-12-10T02:31:16.185Z" },
-    { url = "https://files.pythonhosted.org/packages/6a/ae/7f4f192412621dedd171b4cf5a792a847fc5939dd8f1806847b19286850e/habluetooth-7.3.0-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:5db3ded071fc26d85c7b049fcd2e8cfb8749fdebbcbed4274c2330e8650c4717", size = 1272441, upload-time = "2026-12-10T02:31:17.996Z" },
-    { url = "https://files.pythonhosted.org/packages/0d/8e/d4c88905d1e1362c9dc23b09b0bdff2c6eafa59ecd740495b02f1039360b/habluetooth-7.3.0-cp313-cp313-musllinux_1_2_aarch64.whl", hash = "sha256:79e000932f9af940b440ea842bba31b428864b3d837719f93707bfdc1d362f95", size = 1204202, upload-time = "2026-12-10T02:31:19.405Z" },
-    { url = "https://files.pythonhosted.org/packages/39/7c/ab7d4528a5fff2606451f3e35d441bbcca6864c236875954aa2582ec5716/habluetooth-7.3.0-cp313-cp313-musllinux_1_2_armv7l.whl", hash = "sha256:e8ad56c9162133b02cea073dd00f91af73c24c25ba04146d3380b489e1c0c34f", size = 1191353, upload-time = "2026-12-10T02:31:20.878Z" },
-    { url = "https://files.pythonhosted.org/packages/e3/41/e3f45d923a841973d0073ad4aadf0de3c874ad53cfcddc62e54ce24139e6/habluetooth-7.3.0-cp313-cp313-musllinux_1_2_x86_64.whl", hash = "sha256:08381144c4519456ace189eb427f2bc8ad125fa601229a8f25755566779c900f", size = 1285557, upload-time = "2026-12-10T02:31:22.277Z" },
-    { url = "https://files.pythonhosted.org/packages/12/63/a9f0cbe6b9a00c85f321be578482b0694d45656a9c5d6e238067f2c6203a/habluetooth-7.3.0-cp313-cp313-win32.whl", hash = "sha256:e77b13b1986a97f2cefb05eec73a9080d28b556eb59c1f9954ab288352eec7d2", size = 813838, upload-time = "2026-12-10T02:31:23.654Z" },
-    { url = "https://files.pythonhosted.org/packages/49/be/989f2344cc7a9f85335df964054c36bf17a11fba89237a177173c8967409/habluetooth-7.3.0-cp313-cp313-win_amd64.whl", hash = "sha256:4332c5e1343a01f5c2d30a1a64cba0fc139ff2bc6c1fe7918f34d679caae3cb2", size = 949158, upload-time = "2026-12-10T02:31:25.374Z" },
+    { url = "https://files.pythonhosted.org/packages/fc/85/f192ce616a1adbd145006cedc437d9aa3ee42a3cdad07ae2f25fb7adffaa/habluetooth-10.0.1-cp313-cp313-macosx_11_0_arm64.whl", hash = "sha256:448e2885bbd7ed1ce8987449b630913b090479c8ea336983b710543e7a18d7f7", size = 1107108, upload-time = "2026-12-21T01:22:01.386Z" },
+    { url = "https://files.pythonhosted.org/packages/f3/b1/d740fe3f904484cbd3258aabcce4d69252234ce2cff447e455f833a2edad/habluetooth-10.0.1-cp313-cp313-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:9db28d5451b5c272ff3e4a228bda34e7a1d5048d69e5811002b44e6e9aef56c4", size = 1245151, upload-time = "2026-12-21T01:22:02.664Z" },
+    { url = "https://files.pythonhosted.org/packages/61/b0/7d5a866c14b6b7e44aac925e694a7ead79261cbdee3cdd584d30ee5d1293/habluetooth-10.0.1-cp313-cp313-manylinux2014_armv7l.manylinux_2_17_armv7l.manylinux_2_31_armv7l.whl", hash = "sha256:683ca6c573329b32a51a1897f1985e67612c783ee29465a9f9fa24951a5d1fce", size = 1234674, upload-time = "2026-12-21T01:22:04.39Z" },
+    { url = "https://files.pythonhosted.org/packages/99/98/1a89dd50a1b53d861f81136fbb507c925d38fd206c2b721239e8815d897d/habluetooth-10.0.1-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:5c4b63c5baf92894c8737db51431d73562532568b6d62ec5634b852fc3f3f511", size = 1337986, upload-time = "2026-12-21T01:22:05.912Z" },
+    { url = "https://files.pythonhosted.org/packages/fa/b8/8f464f83aa16523e6f3fd3d892af745fed94d10a462f0f6b6aafdd14dd58/habluetooth-10.0.1-cp313-cp313-musllinux_1_2_aarch64.whl", hash = "sha256:6c3999ce76ad2da21aec1e5c8427663531d831c81e305ffe539c83612a345bdf", size = 1267721, upload-time = "2026-12-21T01:22:07.268Z" },
+    { url = "https://files.pythonhosted.org/packages/e4/4a/372cd2c859cd1c305f8b87d2e66beba67876869eb8754ae72031f2692ffd/habluetooth-10.0.1-cp313-cp313-musllinux_1_2_armv7l.whl", hash = "sha256:8cbf0b9d8d6ba289f01e4ca8ac0dbaf024a3dd061ed8a580da9b5dec4e3b724f", size = 1252726, upload-time = "2026-12-21T01:22:08.538Z" },
+    { url = "https://files.pythonhosted.org/packages/3a/8e/4ee0a922d70bd2d0e8db2b2be79cd882e8775ff25a53028ec17281ee783e/habluetooth-10.0.1-cp313-cp313-musllinux_1_2_x86_64.whl", hash = "sha256:8021c9fb40c43c0f7e91fa7a0ef8e5a910160e5b5797b8ab6e9af5ff399126e6", size = 1351021, upload-time = "2026-12-21T01:22:10.409Z" },
+    { url = "https://files.pythonhosted.org/packages/f7/bb/7c5303d0f699bb982199d70f5477c59e9a9293491f3f1ea8ca569ee00a0b/habluetooth-10.0.1-cp313-cp313-win32.whl", hash = "sha256:2835287f05a77ef52e634437ee9323f1a08e37a94ac05a0a9a7b034a386f46f7", size = 854553, upload-time = "2026-12-21T01:22:11.991Z" },
+    { url = "https://files.pythonhosted.org/packages/e7/19/2cc5c07af47731723a5fdff4941ac83801fe69abd89f5f629dfb21ca796a/habluetooth-10.0.1-cp313-cp313-win_amd64.whl", hash = "sha256:b72c5afb4dd9c22fef60f1eb68b2ee4c62281710d40f358ddda9c96dfcf3ccf1", size = 996786, upload-time = "2026-12-21T01:22:13.517Z" },
 ]
 
 [[package]]
@@ -1928,7 +1928,7 @@ requires-dist = [
     { name = "aioesphomeapi", marker = "extra == 'esphome'", specifier = "==45.0.3" },
     { name = "bleak-esphome", marker = "extra == 'esphome'", specifier = "==3.7.5" },
     { name = "bluetooth-adapters", marker = "extra == 'esphome'", specifier = "==2.4.0" },
-    { name = "habluetooth", marker = "extra == 'esphome'", specifier = "==7.3.0" },
+    { name = "habluetooth", marker = "extra == 'esphome'", specifier = "==10.0.1" },
     { name = "mowdeck-contracts", editable = "libs/mowdeck-contracts" },
     { name = "mowdeck-control", editable = "libs/mowdeck-control" },
     { name = "packaging", specifier = ">=24.0" },
