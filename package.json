@@ -33,7 +33,7 @@
     "stylelint-config-standard": "40.0.0",
     "svelte": "5.63.0",
     "typescript": "6.0.3",
-    "typescript-eslint": "8.77.0"
+    "typescript-eslint": "8.79.0"
   },
   "pnpm": {
     "overrides": {
