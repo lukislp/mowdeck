@@ -32,7 +32,7 @@
   },
   "dependencies": {
     "@fontsource-variable/ibm-plex-sans": "6.0.0",
-    "@fontsource/ibm-plex-mono": "6.0.0",
+    "@fontsource/ibm-plex-mono": "6.0.1",
     "leaflet": "1.9.4"
   },
   "devDependencies": {
